@@ -1,6 +1,6 @@
 // レッスンの「型」の欠陥を機械検出する lint。
 // CLAUDE.md 等の執筆方針のうち、機械で拾える再発しやすいものを対象にする:
-//   1) 学ぶこと / 試験のポイント の項目が複文（「。」で 2 文に割れている）
+//   1) 学ぶことの項目が複文（「。」で 2 文に割れている）。試験のポイントは 3 文以上
 //   2) 見出し（# 行）に詩的・文学的な語（正体・裏側・世界 など）
 //   3) 本文に全角記号 ＝ ＋（「A は B」「A に B を足す」と言葉で書く）
 //   4) 足場フレーズ（「今日は〜見ていきます」「結論から言うと」など）
@@ -56,7 +56,9 @@ function scan(file) {
       const body = t.replace(/^- /, "");
       const dots = (body.match(/。/g) || []).length;
       const endsClean = body.endsWith("。") || body.endsWith("）") || body.endsWith(")");
-      if (dots >= 2 || (dots === 1 && !endsClean)) {
+      // 学ぶことは 1 項目 1 文。試験のポイントは 2 文まで（K レベルと問われ方を 1 文に詰めると読点でつないだ長文になるため）。
+      const maxDots = section.includes("試験のポイント") ? 2 : 1;
+      if (dots > maxDots || (dots >= 1 && !endsClean)) {
         hits.push(`  [複文] ${i + 1}: ${body.slice(0, 60)}`);
       }
     }
