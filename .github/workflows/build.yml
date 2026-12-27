@@ -39,6 +39,12 @@ jobs:
       - name: Validate quiz data
         run: npm run quiz:validate -w sites/${{ matrix.site }}
 
+      - name: Lint quiz (cues and wording)
+        run: npm run quiz:lint -w sites/${{ matrix.site }}
+
+      - name: Check glossary against lessons
+        run: npm run check:glossary -w sites/${{ matrix.site }}
+
       - name: Check lesson style
         run: npm run check:style -w sites/${{ matrix.site }}
 

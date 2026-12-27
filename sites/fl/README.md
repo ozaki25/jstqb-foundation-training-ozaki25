@@ -43,7 +43,8 @@ npm run docs:dev -w sites/fl       # ローカル開発サーバー（fl:dev）
 npm run docs:build -w sites/fl     # 本番ビルド（fl:build）
 npm run docs:preview -w sites/fl   # ビルド結果のプレビュー（fl:preview）
 npm run docs:lint -w sites/fl      # textlint で日本語を校正
-npm run quiz:validate -w sites/fl  # ドリルデータの検証
+npm run quiz:validate -w sites/fl  # ドリルデータの形式の検証
+npm run quiz:lint -w sites/fl      # ドリルの手がかりと書き方の点検
 npm run check:bold -w sites/fl     # 太字の崩れ検査
 npm run check:style -w sites/fl    # レッスンの型の機械検査
 npm run test:e2e -w sites/fl       # ドリルの E2E テスト（fl:test:e2e）

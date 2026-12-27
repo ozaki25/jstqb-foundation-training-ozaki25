@@ -45,7 +45,7 @@
 
 1. **ディレクトリを作る**: `sites/<site>/` を作り、`sites/fl/` を雛形にして次を用意する。レッスン本文とドリルデータは空にする。
    - `package.json`: 名前は `@jstqb/site-<site>`、依存に `"@jstqb/shared": "*"`、scripts は `sites/fl/package.json` と同じ形にする。
-     - 対象: `docs:dev` / `docs:build` / `docs:preview` / `docs:lint` / `quiz:validate` / `check:bold` / `check:style` / `pwa:icons` / `test:e2e`
+     - 対象: `docs:dev` / `docs:build` / `docs:preview` / `docs:lint` / `quiz:validate` / `quiz:lint` / `check:glossary` / `check:bold` / `check:style` / `pwa:icons` / `test:e2e`
      - 共通の設定とスクリプトは `../../` を介して参照する
    - `docs/.vitepress/config.mts`: タイトル・説明・テーマ色・PWA manifest・サイドバー・フッター（出典表示）を置き換える。`gitLastUpdated` は `@jstqb/shared/vitepress/git-last-updated.mjs` から読み込み、vite の alias `@quiz` を自サイトの `docs/quiz` に向ける（共通のドリル部品が問題データを読むための入口）
    - `docs/.vitepress/theme/index.ts`: `export { default } from "@jstqb/shared/theme";`。サイト固有の見た目を変えたいときは、ここで CSS を追加 import する
@@ -123,13 +123,16 @@ for f in sites/<site>/docs/lessons/lesson*/index.md; do for s in "## このレ�
 # 型の機械検査
 npm run check:style -w sites/<site>
 npm run check:bold -w sites/<site>
+npm run check:glossary -w sites/<site>
 ```
 
 FL では、シラバスが「欠陥（defect）」「故障（failure）」「エラー（error）」を区別して定義しているため、レッスン内で言い換えが混在していないか（同じ現象を指すのに章によって語が変わっていないか）を必ず確認する。「確認テスト」と「リグレッションテスト」も別概念として区別する。他のサイトでも、サイトの CLAUDE.md の用語ルールに沿って同じ観点で監査する。
 
 ## Phase 5: ドリル作成（1章=1スプリント）
 
-- ルールはルート CLAUDE.md の「ドリル（quiz）」を踏襲。`npm run quiz:validate -w sites/<site>` が形式（id・4択・answer 0-3・difficulty・図表の caption/alt など）を保証する
+- ルールはルート CLAUDE.md の「ドリル（quiz）」を踏襲。次の 2 つのスクリプトを通す
+  - `npm run quiz:validate -w sites/<site>`: 形式（id・4択・answer 0-3・difficulty・図表の caption/alt など）
+  - `npm run quiz:lint -w sites/<site>`: 解かなくても当たる手がかり（正解だけ長い、誤答だけに「必ず」がある、など）と書き方
 - difficulty はシラバスの K レベルに対応づける目安（FL は K1→easy / K2→normal / K3→hard）。K4 を含む資格の対応づけはサイトの CLAUDE.md に書く
 - デシジョンテーブル・トレーサビリティ表・状態遷移図などが必要な問題は、`figures` / `explanationFigures` で表（`table`）・Mermaid 図（`mermaid`）・整形済みテキスト（`pre`）・画像（`image`）を付ける。型は `packages/shared/quiz/types.ts`、使い方はルート CLAUDE.md の「図表（figures）の使い方」
 - 形式チェックでは保証されない品質（**正答がレッスン本文と一致しているか・ひっかけが概念混同として成立しているか・K3技法（境界値分析・デシジョンテーブル等）の計算例に誤りがないか**）は全問レビューする
@@ -153,7 +156,7 @@ console.log(Object.keys(per).sort().map(k=>`${k}:${per[k]}`).join(" "));'
 
 - トップページ・README の「準備中」表記を解除し、確定数値（レッスン数・ドリル問題数）に更新する。ルート `README.md` のサイト一覧の状態も「公開中」にする
 - 模擬試験が本番の設問数・時間・合格ラインと一致しているかを最終確認する（FL は 40問・60分・合格65%）
-- 最終検証: `docs:lint` / `quiz:validate` / `docs:build`（`-w sites/<site>`）+ dist のスポットチェック（manifest・OGP・検索インデックスが noindex であること）
+- 最終検証: `docs:lint` / `quiz:validate` / `quiz:lint` / `check:glossary` / `docs:build`（`-w sites/<site>`）+ dist のスポットチェック（manifest・OGP・検索インデックスが noindex であること）
 - 出典表示が全ページで生きているか（フッター・トップの warning・about・README）を確認する
 - サイトの CLAUDE.md に完成状態を記録してからプッシュ
 
@@ -164,7 +167,7 @@ console.log(Object.keys(per).sort().map(k=>`${k}:${per[k]}`).join(" "));'
 1. **気づきの記録**: 学習中・レビューで見つけた疑義は `sites/<site>/FACTCHECK.md` に追記（対象ファイル・現在の記述・確認先）
 2. **裏取り**: 公式シラバス・公式サイト（JSTQB/ISTQB）・定評のある解説書の優先順で確認。確認結果と出典を `FACTCHECK.md` に記録
 3. **修正**: レッスンを直したら、そのレッスンに紐づくドリル（`lesson` フィールドで grep）も必ず突き合わせる
-4. **検証とリリース**: `docs:lint` / `quiz:validate` / `docs:build`（`-w sites/<site>`）→ コミット → push（Vercel が自動デプロイ）
+4. **検証とリリース**: `docs:lint` / `quiz:validate` / `quiz:lint` / `check:glossary` / `docs:build`（`-w sites/<site>`）→ コミット → push（Vercel が自動デプロイ）
 5. **ルール化**: 同種の誤りを防げるなら、ルート CLAUDE.md（共通）・サイトの CLAUDE.md（固有）・このプレイブックに反映する
 
 シラバス改訂時は Phase 2 の「5 か所同期」から再実行する。`packages/shared/` を変更したときは、全サイトのビルドと検証を通す。

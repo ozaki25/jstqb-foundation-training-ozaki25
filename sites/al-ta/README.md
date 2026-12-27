@@ -31,7 +31,8 @@ npm run docs:dev -w sites/al-ta       # ローカル開発サーバー
 npm run docs:build -w sites/al-ta     # 本番ビルド
 npm run docs:preview -w sites/al-ta   # ビルド結果のプレビュー
 npm run docs:lint -w sites/al-ta      # textlint で日本語を校正
-npm run quiz:validate -w sites/al-ta  # ドリルデータの検証
+npm run quiz:validate -w sites/al-ta  # ドリルデータの形式の検証
+npm run quiz:lint -w sites/al-ta      # ドリルの手がかりと書き方の点検
 npm run check:bold -w sites/al-ta     # 太字の崩れ検査
 npm run check:style -w sites/al-ta    # レッスンの型の機械検査
 npm run pwa:icons -w sites/al-ta      # logo.svg から PWA アイコンを生成

@@ -10,6 +10,8 @@
     "docs:preview": "vitepress preview docs",
     "docs:lint": "textlint --config ../../.textlintrc.json \"docs/**/*.md\"",
     "quiz:validate": "node ../../packages/shared/scripts/quiz-validate.mjs .",
+    "quiz:lint": "node --no-warnings ../../packages/shared/scripts/quiz-lint.mjs .",
+    "check:glossary": "node ../../packages/shared/scripts/glossary-check.mjs .",
     "check:bold": "find docs/lessons -maxdepth 2 -name index.md -print0 | xargs -0 -r node ../../.claude/hooks/check-bold.js",
     "check:style": "node ../../.claude/hooks/check-style.js docs/lessons",
     "pwa:icons": "pwa-assets-generator",

@@ -19,7 +19,7 @@ JSTQB（日本ソフトウェアテスト資格認定委員会）の資格の合
 | サイト | 対象資格 | ディレクトリ | 状態 |
 |---|---|---|---|
 | FL | JSTQB Foundation Level（全 6 章 30 レッスン・ドリル 186 問） | [`sites/fl/`](./sites/fl/) | 公開中 |
-| AL-TA | JSTQB Advanced Level テストアナリスト（全 5 章 30 レッスン・ドリル 180 問） | [`sites/al-ta/`](./sites/al-ta/) | 公開準備完了 |
+| AL-TA | JSTQB Advanced Level テストアナリスト（全 5 章 30 レッスン・ドリル 180 問） | [`sites/al-ta/`](./sites/al-ta/) | 公開中 |
 
 各サイトの詳細は、サイトのディレクトリにある `README.md` と `CLAUDE.md` を参照してください。
 
@@ -60,7 +60,9 @@ npm install                            # 依存関係のインストール（全
 npm run docs:dev -w sites/fl           # 開発サーバー http://localhost:5173
 npm run docs:build -w sites/fl         # 本番ビルド
 npm run docs:lint -w sites/fl          # textlint で日本語を校正
-npm run quiz:validate -w sites/fl      # ドリルデータの検証
+npm run quiz:validate -w sites/fl      # ドリルデータの形式の検証
+npm run quiz:lint -w sites/fl          # ドリルの手がかりと書き方の点検
+npm run check:glossary -w sites/fl     # 用語集とレッスンの突き合わせ
 
 npm run docs:build                     # 全サイトをビルド
 npm run docs:lint                      # 全サイトを lint

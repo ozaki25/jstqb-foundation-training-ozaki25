@@ -12,6 +12,8 @@
     "docs:build": "npm run docs:build --workspaces --if-present",
     "docs:lint": "npm run docs:lint --workspaces --if-present",
     "quiz:validate": "npm run quiz:validate --workspaces --if-present",
+    "quiz:lint": "npm run quiz:lint --workspaces --if-present",
+    "check:glossary": "npm run check:glossary --workspaces --if-present",
     "check:style": "npm run check:style --workspaces --if-present",
     "check:bold": "npm run check:bold --workspaces --if-present",
     "fl:dev": "npm run docs:dev -w sites/fl",
