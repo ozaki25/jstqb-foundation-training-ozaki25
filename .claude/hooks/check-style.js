@@ -5,6 +5,11 @@
 //   3) 本文に全角記号 ＝ ＋（「A は B」「A に B を足す」と言葉で書く）
 //   4) 足場フレーズ（「今日は〜見ていきます」「結論から言うと」など）
 //   5) 短い見出し（## 以降）に読点「、」や全角丸括弧「（）」（中身を表す名詞句にする）
+//   6) 文末: 学ぶことの項目は「。」と K レベルの括弧を付けない。試験のポイントは「。」で止める
+//   7) 箇条書きの先頭の接続詞（「- ただし」など）。項目どうしは対等なので、前の項目に続ける文は段落に出す
+//   8) 根拠のない出題傾向の断定（「頻出」「よく出る」）
+//   9) 直訳調（「を確実にする」「恩恵を受ける」など）、予告だけの文、位置に頼る参照（「前のレッスン」「2 つ目の方法」）
+//  10) Mermaid の stateDiagram のラベル内の改行（\n が改行にならず、文字のまま表示される）
 // 使い方: node .claude/hooks/check-style.js sites/<site>/docs/lessons/lesson07/index.md [...]
 //         省略時はカレントの docs/lessons と sites/*/docs/lessons 配下の全 index.md を対象にする。
 // 検出は「候補」。引用の格言・概念語など正当なものは人が判断して除外する。
@@ -13,6 +18,9 @@ const path = require("path");
 
 // 「鍵」「秘密」は技術用語（秘密鍵・公開鍵など）で正当に使うため、比喩の常套句「〜の鍵/〜の秘密」だけを検出する。
 const POETIC = ["正体", "裏側", "命を吹き込む", "の鍵", "の秘密", "魔法", "旅", "世界", "扉", "真実"];
+const TRANSLATIONESE = /を確実に(する|しなければ)|を確かにする|と結論づけ|恩恵を受け|すべきとされ/;
+const PREVIEW_ONLY = /セットで押さえます|1 ?つずつ見ます|見ていきま|について説明します|を紹介します/;
+const POSITIONAL = /[0-9一二三四五] ?つ目の(方法|実践|アプローチ|レッスン)|(前|次)の?(回の)?レッスン|[前次]章/;
 const SCAFFOLD = ["結論から言うと", "まず全体像", "を見ていきます", "という地図", "大きく2つ", "大きく3つ"];
 
 // 引数がディレクトリなら配下の lessonNN/index.md を対象にする。
@@ -43,12 +51,17 @@ function collectTargets(args) {
 function scan(file) {
   const lines = fs.readFileSync(file, "utf8").split("\n");
   let inCode = false;
+  let inStateDiagram = false;
   let section = "";
   const hits = [];
   lines.forEach((line, i) => {
     const t = line.trim();
-    if (t.startsWith("```")) { inCode = !inCode; return; }
-    if (inCode) return;
+    if (t.startsWith("```")) { inCode = !inCode; inStateDiagram = false; return; }
+    if (inCode) {
+      if (t.startsWith("stateDiagram")) inStateDiagram = true;
+      else if (inStateDiagram && line.includes("\\n")) hits.push(`  [状態遷移図の改行] ${i + 1}: ${t.slice(0, 60)}`);
+      return;
+    }
     if (t.startsWith("## ")) section = t.replace(/^##\s*/, "");
     const noCode = line.replace(/`[^`]*`/g, "");
 
@@ -61,6 +74,12 @@ function scan(file) {
       if (dots > maxDots || (dots >= 1 && !endsClean)) {
         hits.push(`  [複文] ${i + 1}: ${body.slice(0, 60)}`);
       }
+      if (section.includes("学ぶこと") && (body.endsWith("。") || /（K[1-4]）/.test(body))) {
+        hits.push(`  [学ぶことの文末] ${i + 1}: ${body.slice(0, 60)}`);
+      }
+      if (section.includes("試験のポイント") && !body.endsWith("。")) {
+        hits.push(`  [試験のポイントの文末] ${i + 1}: ${body.slice(0, 60)}`);
+      }
     }
     if (t.startsWith("#")) {
       for (const w of POETIC) if (t.includes(w)) hits.push(`  [詩的見出し:${w}] ${i + 1}: ${t.slice(0, 60)}`);
@@ -70,6 +89,11 @@ function scan(file) {
       // 短い見出し（## 以降）に読点・全角丸括弧は不要。中身を表す名詞句にする（h1 タイトルの — 区切りは対象外）。
       if (/^#{2,}\s/.test(t) && /[、（）]/.test(t)) hits.push(`  [見出しに読点/括弧] ${i + 1}: ${t.slice(0, 60)}`);
     }
+    if (/^- (ただし|それでも|なお|また|そのため|つまり)/.test(t)) hits.push(`  [箇条書きの接続詞] ${i + 1}: ${t.slice(0, 60)}`);
+    if (/頻出|よく出る|よく出題/.test(noCode)) hits.push(`  [出題傾向の断定] ${i + 1}: ${t.slice(0, 60)}`);
+    if (TRANSLATIONESE.test(noCode)) hits.push(`  [直訳調] ${i + 1}: ${t.slice(0, 60)}`);
+    if (PREVIEW_ONLY.test(noCode)) hits.push(`  [予告だけの文] ${i + 1}: ${t.slice(0, 60)}`);
+    if (POSITIONAL.test(noCode)) hits.push(`  [位置に頼る参照] ${i + 1}: ${t.slice(0, 60)}`);
     if (/[＝＋]/.test(noCode)) hits.push(`  [全角記号] ${i + 1}: ${t.slice(0, 60)}`);
     for (const s of SCAFFOLD) if (t.includes(s)) hits.push(`  [足場:${s}] ${i + 1}: ${t.slice(0, 60)}`);
     // 未観測の AI 出力を前提にした書き方の疑い（「AIに頼むと〜が出る/抜ける」「AIが書く/出す/偏る」）。
