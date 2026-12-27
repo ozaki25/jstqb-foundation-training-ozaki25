@@ -376,7 +376,7 @@ const effectiveCorrect = computed(() => {
   margin-left: 0.4em;
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
 }
 
 .btn-reset {

@@ -336,7 +336,7 @@ function resetProgress() {
 .chapter-time {
   margin-top: 0.25rem;
   font-size: 0.72rem;
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
 }
 
 .chapter-difficulty {
@@ -403,7 +403,7 @@ function resetProgress() {
 
 .quiz-top-actions-label {
   font-size: 0.78rem;
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
   margin: 0 0 0.4rem;
 }
 
@@ -605,7 +605,7 @@ function resetProgress() {
   padding: 0.35rem 0.8rem;
   font-size: 0.78rem;
   background: none;
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
   border: 1px solid var(--vp-c-divider);
   border-radius: 4px;
   cursor: pointer;

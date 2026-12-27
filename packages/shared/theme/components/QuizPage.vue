@@ -687,7 +687,7 @@ onMounted(() => {
 }
 
 .quiz-remaining {
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
 }
 
 .quiz-keyboard-hint {
@@ -1050,7 +1050,7 @@ onMounted(() => {
 .finish-row-toggle {
   flex-shrink: 0;
   font-size: 0.72rem;
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
   align-self: center;
   margin-left: auto;
 }
