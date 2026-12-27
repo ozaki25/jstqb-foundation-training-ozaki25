@@ -10,6 +10,7 @@
 //   8) 根拠のない出題傾向の断定（「頻出」「よく出る」）
 //   9) 直訳調（「を確実にする」「恩恵を受ける」など）、予告だけの文、位置に頼る参照（「前のレッスン」「2 つ目の方法」）
 //  10) Mermaid の stateDiagram のラベル内の改行（\n が改行にならず、文字のまま表示される）
+//  11) 読み上げ用の説明（accDescr）がない Mermaid の図
 // 使い方: node .claude/hooks/check-style.js sites/<site>/docs/lessons/lesson07/index.md [...]
 //         省略時はカレントの docs/lessons と sites/*/docs/lessons 配下の全 index.md を対象にする。
 // 検出は「候補」。引用の格言・概念語など正当なものは人が判断して除外する。
@@ -52,12 +53,22 @@ function scan(file) {
   const lines = fs.readFileSync(file, "utf8").split("\n");
   let inCode = false;
   let inStateDiagram = false;
+  let mermaidStart = 0; // Mermaid ブロックの開始行（1 始まり）。ブロックの外では 0
+  let hasAccDescr = false;
   let section = "";
   const hits = [];
   lines.forEach((line, i) => {
     const t = line.trim();
-    if (t.startsWith("```")) { inCode = !inCode; inStateDiagram = false; return; }
+    if (t.startsWith("```")) {
+      if (mermaidStart && !hasAccDescr) hits.push(`  [図の説明なし] ${mermaidStart}: accDescr のない mermaid ブロック`);
+      inCode = !inCode;
+      inStateDiagram = false;
+      mermaidStart = inCode && /^```\s*mermaid/.test(t) ? i + 1 : 0;
+      hasAccDescr = false;
+      return;
+    }
     if (inCode) {
+      if (/^accDescr\s*:\s*\S/.test(t)) hasAccDescr = true;
       if (t.startsWith("stateDiagram")) inStateDiagram = true;
       else if (inStateDiagram && line.includes("\\n")) hits.push(`  [状態遷移図の改行] ${i + 1}: ${t.slice(0, 60)}`);
       return;

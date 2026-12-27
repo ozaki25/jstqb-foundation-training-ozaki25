@@ -99,6 +99,8 @@ function calcFee(age) {
 
 ```mermaid
 flowchart TD
+    accTitle: 料金を返すコードの制御フローグラフ
+    accDescr: S1で fee に 1000 を代入し、無条件のブランチB1で、age が65以上かを判定するS2へ進む。真ならB2を通ってS3へ進み、fee に 500 を代入してから、無条件のブランチB4でS4へ進む。偽ならB3を通り、S3を経由せずに直接S4へ進む。S4では fee を返す。
     S1["S1: fee = 1000"] -->|"B1（無条件）"| S2{"S2: age が 65 以上か"}
     S2 -->|"B2（真）"| S3["S3: fee = 500"]
     S2 -->|"B3（偽）"| S4["S4: return fee"]

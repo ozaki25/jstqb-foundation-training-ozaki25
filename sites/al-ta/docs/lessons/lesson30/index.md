@@ -39,6 +39,8 @@ RCA の詳細は、ISTQB の Expert Level「Improving the Test Process」シラ�
 
 ```mermaid
 flowchart TB
+    accTitle: 欠陥分類を使った根本原因分析の流れ
+    accDescr: 多数の欠陥を、まず欠陥分類によって種類ごとに分ける。次に、欠陥 1 件ずつではなく種類ごとに RCA を行い、共通の根本原因を探す。見つかった原因に対して是正措置をとり、再発を防ぐ。
     A[多数の欠陥] --> B[欠陥分類\n種類ごとに分ける] --> C[種類ごとの RCA\n共通の根本原因を探す] --> D[是正措置\n再発を防ぐ]
 ```
 
