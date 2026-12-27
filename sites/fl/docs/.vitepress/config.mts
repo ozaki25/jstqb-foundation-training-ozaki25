@@ -152,7 +152,7 @@ export default withPwa(
                 { text: "lesson18: 状態遷移テスト", link: "/lessons/lesson18/" },
                 { text: "lesson19: ホワイトボックステスト", link: "/lessons/lesson19/" },
                 { text: "lesson20: 経験ベースのテスト技法", link: "/lessons/lesson20/" },
-                { text: "lesson21: 協働的テストアプローチ", link: "/lessons/lesson21/" },
+                { text: "lesson21: コラボレーションベースのテストアプローチ", link: "/lessons/lesson21/" },
               ],
             },
             {

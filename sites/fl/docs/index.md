@@ -49,7 +49,7 @@ JSTQB Foundation Level（テスト技術者資格 Foundation Level）の合格�
 - [lesson18: 状態遷移テスト](/lessons/lesson18/)
 - [lesson19: ホワイトボックステスト](/lessons/lesson19/)
 - [lesson20: 経験ベースのテスト技法](/lessons/lesson20/)
-- [lesson21: 協働的テストアプローチ](/lessons/lesson21/)
+- [lesson21: コラボレーションベースのテストアプローチ](/lessons/lesson21/)
 
 ### 第5章 テスト活動のマネジメント
 
