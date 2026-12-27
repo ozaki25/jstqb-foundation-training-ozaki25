@@ -11,7 +11,7 @@ JSTQB Advanced Level テストアナリスト（CTAL-TA V4.0）の合格を目�
 - 全 30 レッスン、ドリル 180 問（1 レッスン 5〜7 問。図表つきの問題を含む）、用語集（キーワード 67 個）が完成しています
 - 模擬試験（45 問）は ISTQB の出題表どおりの配分（章ごとに 8／3／22／4／8 問）で抽選します
 - 以降は `FACTCHECK.md` の裏取りと品質改善を続けます
-- 前提は Foundation Level の知識です。試験形式は ISTQB v4.0 の基準（45 問・78 点満点・合格 51 点・120 分）で、日本の V4.0 試験の正式な形式は未発表です。詳細は [`CLAUDE.md`](./CLAUDE.md) と [`FACTCHECK.md`](./FACTCHECK.md) を参照してください
+- 前提は Foundation Level の知識です。試験形式は 45 問・120 分（JSTQB の発表）、78 点満点・合格 51 点（ISTQB の出題表）です。詳細は [`CLAUDE.md`](./CLAUDE.md) と [`FACTCHECK.md`](./FACTCHECK.md) を参照してください
 
 ## クイックスタート
 

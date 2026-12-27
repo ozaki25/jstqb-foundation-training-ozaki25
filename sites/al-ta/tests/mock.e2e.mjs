@@ -17,7 +17,7 @@ import {
   currentQuiz, answerCurrent, clickNext, readCardPosition, readProgress, getStorage, setStorage,
 } from './helpers.mjs'
 import {
-  ALL, BY_ID, BY_CHAPTER, CHAPTER_IDS, STORAGE_KEY, MOCK_SIZE, QUOTA, QUOTA_PER_CHAPTER, chapterOfLesson, norm,
+  ALL, BY_ID, BY_CHAPTER, CHAPTER_IDS, STORAGE_KEY, MOCK_SIZE, PASS_MARK, QUOTA, QUOTA_PER_CHAPTER, chapterOfLesson, norm,
 } from './data.mjs'
 
 const MOCK_KEY = `quiz-sample-n${MOCK_SIZE}`
@@ -145,6 +145,15 @@ block('MK-A. Mock exam (random-45): quota, uniqueness, re-draws, restore on relo
   const wrongN = rest.outcomes.filter((o) => !o).length + 1 // + the one answered wrong earlier
   const correctN = MOCK_SIZE - wrongN
   t.check(`finish: ${correctN} / ${MOCK_SIZE}`, norm(await page.textContent('.finish-score strong')) === `${correctN} / ${MOCK_SIZE}`, norm(await page.textContent('.finish-score strong')))
+  // 配点での得点と合格ライン
+  const pointsOf = (id) => QUOTA.find((g) => g.lessons.includes(BY_ID.get(id).lesson)).points ?? 1
+  const full = ids0.reduce((s, id) => s + pointsOf(id), 0)
+  const correctIds = ids0.filter((id, i) => (i < 3 ? i !== 1 : rest.outcomes[i - 3]))
+  const score = correctIds.reduce((s, id) => s + pointsOf(id), 0)
+  const examText = norm(await page.textContent('.finish-exam'))
+  t.check('full marks are 78', full === 78, `full=${full}`)
+  t.check(`exam score: ${score} / ${full}`, examText.includes(`${score} / ${full}`), examText)
+  t.check('pass message matches the score', (await page.getAttribute('.finish-exam', 'data-passed')) === String(score >= PASS_MARK) && examText.includes(`${PASS_MARK} 点`), examText)
   const chapterLabels = await page.$$eval('.finish-row[data-correct="false"] .finish-row-chapter', (els) => els.map((e) => e.textContent.trim()))
   t.check(`wrong list (${wrongN}) shows chapter labels N章`, chapterLabels.length === wrongN && chapterLabels.every((l) => /^[1-5]章$/.test(l)), chapterLabels.join(','))
   t.check('restart button says 別の 45 問でもう一度', norm(await page.textContent('.finish-actions button.btn-restart')) === `別の ${MOCK_SIZE} 問でもう一度`)

@@ -39,6 +39,16 @@ export type Quiz = {
 export type StoredAnswer = { correct: boolean; ts: number; selectedIndex?: number | null };
 export type StoredAnswers = Record<string, StoredAnswer>;
 
+// 模擬試験の出題配分の 1 グループ（公式の出題表の 1 行に当たる）。
+// difficulty を書くと、その難易度の問題だけから選ぶ（K レベル別の出題数を再現するため）。
+// points は 1 問の配点（省略時は 1 点）。
+export type MockExamGroup = {
+  lessons: string[];
+  count: number;
+  difficulty?: Difficulty;
+  points?: number;
+};
+
 export type ChapterMeta<Id extends number = number> = {
   id: Id;
   title: string;

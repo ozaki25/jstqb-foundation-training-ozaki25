@@ -90,6 +90,10 @@
 
 ルート `README.md` のサイト一覧（章・レッスン数の記述）も確認する。
 
+## 模擬試験の出題配分
+
+`/quiz/random-40/` は、ISTQB Exam Structures & Rules Tables v1.19 の CTFL v4.0 の表に合わせて抽選する。章ごとに 8／6／4／11／9／2 問、K1・K2・K3 は 8／24／8 問で、合格ラインは 26 点。学習目標はレッスンに、K レベルは難易度（K1→easy、K2→normal、K3→hard）に置き換え、`docs/quiz/types.ts` の `MOCK_EXAM_QUOTA` に定義している。ドリルの難易度やレッスンを変えるときは、各グループの問題数が出題数を下回らないことを確かめる（`tests/qa_random_review.e2e.mjs` が配分を検証する）。
+
 ## 用語の統一ルール（重要）
 
 教材全体で以下を統一します。シラバス V4.0 の表記を正とする。

@@ -13,6 +13,7 @@ const types = await import(new URL('types.ts', quizDir))
 export const STORAGE_KEY = types.STORAGE_KEY
 export const MOCK_SIZE = types.MOCK_EXAM_SIZE
 export const QUOTA = types.MOCK_EXAM_QUOTA
+export const PASS_MARK = types.MOCK_EXAM_PASS_MARK
 export const CHAPTERS = types.chapters
 
 const chapterFiles = readdirSync(new URL('data/', quizDir))

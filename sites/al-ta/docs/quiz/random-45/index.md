@@ -6,15 +6,15 @@ next: false
 
 # 模擬試験（45問）
 
-ISTQB の V4.0 試験と同じ **45 問**を、本番と同じ配分（章ごとに 8 問・3 問・22 問・4 問・8 問。学習目標ごとの問題数も本番に合わせる）で、各レッスンからランダムに出題します。ISTQB 基準の試験時間は 120 分（非母語の受験者は 150 分）、合格ラインは 78 点満点中 51 点です。時間を計って解くと本番のペース感覚をつかめます。
+本番の V4.0 試験と同じ **45 問**を出題します。章ごとの問題数（第 1 章から順に 8 問・3 問・22 問・4 問・8 問）と学習目標ごとの問題数は、ISTQB の出題表に合わせています。試験時間は 120 分、合格ラインは 78 点満点中 51 点です。時間を計って解くと、本番のペースをつかめます。
 
 ::: info 本番との違い
-問題数の配分は ISTQB の出題表に合わせていますが、問題そのものはこの教材のオリジナルです。実際の試験は K2 を 1 点、K3 を 2 点、K4 を 3 点で採点しますが、この模擬試験は正答数と正答率で結果を表示します。日本の V4.0 試験の正式な形式（問題数・合格点など）は未発表のため、数値は ISTQB の基準です。
+問題はすべてこの教材のオリジナルで、解くたびに別の組み合わせになります。得点は、K2 の学習目標のレッスンを 1 点、K3 を 2 点、K4 を 3 点として計算します。満点と合格ラインは ISTQB の基準です。JSTQB の発表で確認できるのは、問題数（45 問）と試験時間（120 分）です。
 :::
 
 <script setup>
 import { allQuizzes } from '../data/index'
-import { MOCK_EXAM_QUOTA } from '../types'
+import { MOCK_EXAM_QUOTA, MOCK_EXAM_PASS_MARK } from '../types'
 </script>
 
-<QuizPage :quizzes="allQuizzes" :random-sample="45" :quota-groups="MOCK_EXAM_QUOTA" title="模擬試験（45問）" />
+<QuizPage :quizzes="allQuizzes" :random-sample="45" :quota-groups="MOCK_EXAM_QUOTA" :pass-mark="MOCK_EXAM_PASS_MARK" title="模擬試験（45問）" />

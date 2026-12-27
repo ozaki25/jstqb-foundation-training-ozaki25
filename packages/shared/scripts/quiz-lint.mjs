@@ -14,7 +14,7 @@ const allowFile = resolve(siteDir, "quiz-lint-allow.json");
 const allow = existsSync(allowFile) ? JSON.parse(readFileSync(allowFile, "utf8")) : {};
 
 // 誤答だけにこの種の語があると、内容を知らなくても消去できる
-const EXTREME = /だけ|のみ|常に|必ず|すべて|全て|かかわらず|一切|決して|不要|しなくてよい|ない限り/;
+const EXTREME = /だけ|のみ|(?<![正通])常に|必ず|すべて|全て|かかわらず|一切|決して|不要|しなくてよい|ない限り/;
 
 const quizzes = [];
 for (const f of readdirSync(dataDir).filter((n) => /^chapter\d+\.ts$/.test(n)).sort()) {

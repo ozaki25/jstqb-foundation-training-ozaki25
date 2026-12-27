@@ -3,6 +3,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import type { Quiz, ChapterId } from '@quiz/types'
 import { STORAGE_KEY, chapters } from '@quiz/types'
 import type { StoredAnswer, StoredAnswers } from '@quiz/types'
+import type { MockExamGroup } from '@jstqb/shared/quiz/types'
 import QuizCard from './QuizCard.vue'
 
 const props = defineProps<{
@@ -13,7 +14,9 @@ const props = defineProps<{
   randomSample?: number
   // レッスンのグループごとの出題数（模擬試験で本番の配分を再現する）。randomSample と併用し、
   // グループの問題が足りないときは残りの問題から補う。
-  quotaGroups?: { lessons: string[]; count: number }[]
+  quotaGroups?: MockExamGroup[]
+  // 模擬試験の合格点。quotaGroups と併用し、結果画面に配点での得点と合格ラインを出す。
+  passMark?: number
   hideReviewCta?: boolean
 }>()
 
@@ -80,11 +83,19 @@ function sampleQuizzes(force = false): Quiz[] {
   return result
 }
 
-function sampleByQuotaGroups(total: number, groups: { lessons: string[]; count: number }[]): Quiz[] {
+function sampleByQuotaGroups(total: number, groups: MockExamGroup[]): Quiz[] {
   const picked: Quiz[] = []
   const used = new Set<string>()
   for (const g of groups) {
-    const pool = shuffleArray(props.quizzes.filter((q) => g.lessons.includes(q.lesson)))
+    // 同じレッスンが複数のグループに入ることがあるので、選んだ問題は除く
+    const pool = shuffleArray(
+      props.quizzes.filter(
+        (q) =>
+          !used.has(q.id) &&
+          g.lessons.includes(q.lesson) &&
+          (g.difficulty == null || q.difficulty === g.difficulty),
+      ),
+    )
     for (const q of pool.slice(0, g.count)) {
       picked.push(q)
       used.add(q.id)
@@ -181,6 +192,20 @@ const currentQuiz = computed<Quiz | null>(() => orderedQuizzes.value[currentInde
 const correctCount = computed(
   () => Object.values(sessionAnswers.value).filter((v) => v.correct).length,
 )
+
+// 模擬試験の得点（配点つき）。合格点を渡していないページでは表示しない。
+function pointsOf(q: Quiz): number {
+  return props.quotaGroups?.find((g) => g.lessons.includes(q.lesson))?.points ?? 1
+}
+
+const examScore = computed(() => {
+  if (props.passMark == null) return null
+  const full = orderedQuizzes.value.reduce((sum, q) => sum + pointsOf(q), 0)
+  const score = orderedQuizzes.value
+    .filter((q) => sessionAnswers.value[q.id]?.correct)
+    .reduce((sum, q) => sum + pointsOf(q), 0)
+  return { score, full, short: Math.max(0, props.passMark - score) }
+})
 
 const answeredCount = computed(() => Object.keys(sessionAnswers.value).length)
 
@@ -452,6 +477,14 @@ onMounted(() => {
       </p>
       <p class="finish-rate">
         正答率 {{ orderedQuizzes.length > 0 ? Math.round((correctCount / orderedQuizzes.length) * 100) : 0 }}%
+      </p>
+
+      <p v-if="examScore" class="finish-exam" :data-passed="examScore.short === 0">
+        得点 <strong>{{ examScore.score }} / {{ examScore.full }}</strong> 点。{{
+          examScore.short === 0
+            ? `合格ラインの ${props.passMark} 点に届きました`
+            : `合格ラインの ${props.passMark} 点まで、あと ${examScore.short} 点です`
+        }}
       </p>
 
       <div v-if="correctCount < orderedQuizzes.length" class="finish-section">
@@ -789,6 +822,18 @@ onMounted(() => {
   margin-bottom: 0.5rem;
 }
 
+.finish-exam {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.85rem;
+  border-left: 3px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background: var(--vp-c-bg);
+  font-size: 0.95rem;
+}
+
+.finish-exam[data-passed="true"] {
+  border-left-color: var(--vp-c-brand-1);
+}
 
 .finish-section {
   margin-bottom: 1.25rem;

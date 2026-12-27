@@ -275,6 +275,20 @@ block('RR-E. random-40 finish integrity + re-draw button', async ({ t, browser }
   const before = JSON.parse((await readSampleKey(page, 'quiz-sample-n40')) || '[]')
   t.check('random-40 head: 40 sampled', before.length === 40, `len=${before.length}`)
 
+  // 公式の出題表どおりの配分（章ごとの問題数、K レベルに対応する難易度ごとの問題数）
+  const drawnProblems = (ids) => {
+    const qs = ids.map((id) => BY_ID.get(id))
+    const chapterOf = (q) => Number(q.id[1])
+    const perChapter = [1, 2, 3, 4, 5, 6].map((c) => qs.filter((q) => chapterOf(q) === c).length).join('/')
+    const perLevel = ['easy', 'normal', 'hard'].map((d) => qs.filter((q) => q.difficulty === d).length).join('/')
+    const bad = []
+    if (new Set(ids).size !== 40) bad.push('duplicates')
+    if (perChapter !== '8/6/4/11/9/2') bad.push(`chapters ${perChapter}`)
+    if (perLevel !== '8/24/8') bad.push(`levels ${perLevel}`)
+    return bad.join('; ')
+  }
+  t.check('random-40 follows the exam table (chapters 8/6/4/11/9/2, K1/K2/K3 8/24/8)', drawnProblems(before) === '', drawnProblems(before))
+
   // Answer with a known pattern: first 3 wrong, rest correct → correct = 37.
   let wrong = 0
   for (let i = 0; i < 40; i++) {
@@ -292,6 +306,8 @@ block('RR-E. random-40 finish integrity + re-draw button', async ({ t, browser }
   t.check('random-40 finish score = 37 / 40', score.includes(`${expectCorrect} / 40`), score.trim())
   const rate = await page.textContent('.finish-rate')
   t.check(`random-40 rate = ${expectRate}%`, rate.includes(`${expectRate}%`), rate.trim())
+  const exam = await page.textContent('.finish-exam')
+  t.check('random-40 shows the exam score and pass mark', exam.includes('37 / 40') && exam.includes('26 点に届きました'), exam.trim())
   const wrongRows = await page.$$eval('.finish-row[data-correct="false"]', (e) => e.length)
   t.check('random-40 wrong list = 3', wrongRows === wrong, `rows=${wrongRows}`)
   // review CTA appears (wrong>0) on a random page (NOT hideReviewCta)
@@ -309,6 +325,7 @@ block('RR-E. random-40 finish integrity + re-draw button', async ({ t, browser }
   t.check('re-draw changes the 40-set', JSON.stringify(before) !== JSON.stringify(after),
     'set unchanged after re-draw')
   t.check('re-draw set still 40', after.length === 40, `len=${after.length}`)
+  t.check('re-draw follows the exam table', drawnProblems(after) === '', drawnProblems(after))
 })
 
 // ============================================================================
