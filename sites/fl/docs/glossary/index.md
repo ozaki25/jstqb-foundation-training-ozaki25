@@ -4,10 +4,10 @@ title: 用語集
 
 # 用語集
 
-JSTQB Foundation Level で押さえておきたい重要用語を、全 30 レッスンのキーワードから章別に整理しました。用語の表記・定義はシラバス（V4.0）に準拠しています。
+JSTQB Foundation Level の学習で使う用語を、章別に整理しました。用語の表記はシラバス（V4.0）に合わせ、説明はこの教材の言葉で書いています。シラバスに説明がない用語は、ISTQB 用語集や一般的な意味をもとに説明しています。
 
 ::: tip 使い方
-各用語の説明末には、初出レッスンへのリンクを付けています。より詳しい説明や具体例はリンク先のレッスンで確認してください。より正確な定義は公式シラバスおよび ISTQB 用語集を参照してください。
+説明の最後のリンクは、その用語を説明しているレッスンです。複数あるときは、主に説明しているレッスンを先に並べています。具体例はリンク先のレッスンで、正確な定義は公式シラバスと ISTQB 用語集で確認してください。
 :::
 
 ## 第1章 テストの基礎
@@ -17,32 +17,34 @@ JSTQB Foundation Level で押さえておきたい重要用語を、全 30 レ�
 | 用語 | 説明 |
 |------|------|
 | テスト（testing） | 欠陥を発見し、テスト対象の品質を評価するための一連の活動。テスト実行以外の活動も含む（[lesson01](/lessons/lesson01/)） |
-| テスト対象（test object） | テストの対象となるソフトウェアアーティファクト（要件、設計、コード、システムなど）（[lesson01](/lessons/lesson01/)） |
-| 検証（verification） | 指定されている要件をシステムが満たしているかを確認すること（[lesson01](/lessons/lesson01/)） |
-| 妥当性確認（validation） | ユーザーやその他のステークホルダーのニーズを運用環境でシステムが満たしているかを確認すること（[lesson01](/lessons/lesson01/)） |
+| テスト対象（test object） | テストで評価する作業成果物。要件、設計、コード、システムなど（[lesson01](/lessons/lesson01/)） |
+| 検証（verification） | 指定された要件を満たしているかどうかの確認。「仕様どおりに作れているか」を問う（[lesson01](/lessons/lesson01/)） |
+| 妥当性確認（validation） | ユーザーやステークホルダーのニーズを、運用環境で満たせるかどうかの確認。「本当に求められているものを作れているか」を問う（[lesson01](/lessons/lesson01/)） |
+| テスト目的（test objective） | テストをする狙い。故障を引き起こして欠陥を発見する、品質に対する信頼を積み上げるなどがある。コンテキストによって変わる（[lesson01](/lessons/lesson01/)） |
+| 品質（quality） | 作業成果物が、明示された要件と暗黙の要件をどの程度満たしているかの度合い（[lesson01](/lessons/lesson01/)、[lesson02](/lessons/lesson02/)） |
 | デバッグ（debugging） | 故障の原因である欠陥を発見し、解析し、取り除く活動。テストとは別の活動（[lesson01](/lessons/lesson01/)） |
-| カバレッジ（coverage） | テスト対象をテストでどの程度網羅できたかを示す度合い（[lesson01](/lessons/lesson01/)） |
+| カバレッジ（coverage） | テストで確認すべきもの（要件やコードの構造など）のうち、実際に確認できた割合。通したカバレッジアイテムの数を、識別した総数で割って求める（[lesson01](/lessons/lesson01/)、[lesson14](/lessons/lesson14/)） |
 
 ### エラー・欠陥・故障
 
 | 用語 | 説明 |
 |------|------|
 | エラー（誤り、error） | 人間の誤った行為や判断。欠陥を生み出すことがある（[lesson02](/lessons/lesson02/)） |
-| 欠陥（defect、バグ） | 作業成果物に含まれる不備。実行されると故障を引き起こすことがある（[lesson02](/lessons/lesson02/)） |
-| 故障（failure） | コンポーネントやシステムが期待通りに動作しない事象。環境条件によって発生することもある（[lesson02](/lessons/lesson02/)） |
-| 根本原因（root cause） | 問題が発生する根底の理由。取り除くことで同様の故障や欠陥の防止や頻度低減につながる（[lesson02](/lessons/lesson02/)） |
-| 根本原因分析（root cause analysis） | 根本原因を特定する分析。故障の発生時や欠陥の確認時に行うのが一般的（[lesson02](/lessons/lesson02/)） |
-| 品質コントロール（QC、quality control） | 適切な品質の達成を支援する活動に焦点を当てた、プロダクト指向の是正アプローチ。テストは QC の主要な形式（[lesson02](/lessons/lesson02/)） |
-| 品質保証（QA、quality assurance） | プロセスの実装と改善に焦点を当てた、プロセス指向の予防的アプローチ。プロジェクトに参加する全員が責任を持つ（[lesson02](/lessons/lesson02/)） |
+| 欠陥（defect、フォールト、バグ） | 作業成果物に含まれる不備。実行されると故障を引き起こすことがある（[lesson02](/lessons/lesson02/)） |
+| 故障（failure） | コンポーネントやシステムが期待どおりに動作しないこと。欠陥の実行のほか、環境条件が原因で発生することもある（[lesson02](/lessons/lesson02/)） |
+| 根本原因（root cause） | 問題を引き起こした根本的な理由。取り除くなどの対処をすると、同様の故障や欠陥を防いだり減らしたりできる（[lesson02](/lessons/lesson02/)） |
+| 根本原因分析（root cause analysis） | 根本原因を突き止めるための分析。故障が発生したときや、欠陥を確認したときに行うことが多い（[lesson02](/lessons/lesson02/)） |
+| 品質コントロール（QC、quality control） | プロダクト指向の是正アプローチ。適切な品質を達成するための活動に焦点を当てる。テストは QC の主要な形式（[lesson02](/lessons/lesson02/)） |
+| 品質保証（QA、quality assurance） | プロセス指向の予防的アプローチ。よいプロセスがよいプロダクトを生むという考えに基づき、プロセスの実装と改善に焦点を当てる。プロジェクトの全員が責任を持つ（[lesson02](/lessons/lesson02/)） |
 
 ### テストの7原則
 
 | 用語 | 説明 |
 |------|------|
-| テストの7原則 | あらゆるテストに適用できる一般的なガイドラインとしてシラバスが示す7つの原則（[lesson03](/lessons/lesson03/)） |
-| 全数テスト | すべての入力や条件の組み合わせをテストすること。ごく単純なソフトウェア以外では非現実的（[lesson03](/lessons/lesson03/)） |
+| テストの7原則 | あらゆるテストに当てはまる一般的な指針として、シラバスが示す7つの原則（[lesson03](/lessons/lesson03/)） |
+| 全数テスト | すべての入力や条件の組み合わせを試すテスト。ごく単純なソフトウェアを除いて現実的ではない（[lesson03](/lessons/lesson03/)） |
 | 早期テスト | 静的テストと動的テストをなるべく早い時期に開始すること。品質コストの削減につながる（[lesson03](/lessons/lesson03/)） |
-| 欠陥の偏在 | 欠陥や運用時の故障の大部分が少数のシステムコンポーネントに集中する現象（[lesson03](/lessons/lesson03/)） |
+| 欠陥の偏在 | 見つかる欠陥や運用時の故障の大部分が、少数のコンポーネントに偏ること（[lesson03](/lessons/lesson03/)） |
 | パレートの法則 | 結果の大部分が少数の原因から生じるという経験則。欠陥の偏在はその一例（[lesson03](/lessons/lesson03/)） |
 | テストの弱化 | 同じテストの繰り返しで新たな欠陥の検出効果が薄れること。旧称は「殺虫剤のパラドックス」（[lesson03](/lessons/lesson03/)） |
 | 「欠陥ゼロ」の落とし穴 | 検出した欠陥をすべて修正しても、ニーズを満たす有用なシステムになるとは限らないこと（[lesson03](/lessons/lesson03/)） |
@@ -51,31 +53,36 @@ JSTQB Foundation Level で押さえておきたい重要用語を、全 30 レ�
 
 | 用語 | 説明 |
 |------|------|
-| テストプロセス（test process） | テスト目的を達成する確率を高める、汎用的なテスト活動のセット。コンテキストに合わせて調整できる（[lesson04](/lessons/lesson04/)） |
-| テスト計画（test planning） | テスト目的を定義し、制約の中で目的を最も効果的に達成するアプローチを選択する活動（[lesson04](/lessons/lesson04/)） |
-| テストモニタリング（test monitoring） | すべてのテスト活動を継続的にチェックし、実際の進捗をテスト計画と比較する活動（[lesson04](/lessons/lesson04/)） |
-| テストコントロール（test control） | テストの目的を達成するために必要な行動をとる活動（[lesson04](/lessons/lesson04/)） |
-| テスト分析（test analysis） | テストベースを分析してテスト可能なフィーチャーを識別し、テスト条件を定義して優先順位を付ける活動。「何をテストするか」に答える（[lesson04](/lessons/lesson04/)） |
-| テスト設計（test design） | テスト条件をテストケースなどのテストウェアに落とし込む活動。「どのようにテストするか」に答える（[lesson04](/lessons/lesson04/)） |
-| テスト実装（test implementation） | テスト実行に必要なテストウェアを作成または取得し、テスト環境を構築する活動（[lesson04](/lessons/lesson04/)） |
-| テスト実行（test execution） | テスト実行スケジュールに従ってテストを走らせ、実際の結果と期待結果を比較する活動（[lesson04](/lessons/lesson04/)） |
-| テスト完了（test completion） | プロジェクトのマイルストーンでテストウェアの引き渡しや教訓の識別を行い、テスト完了レポートを伝える活動（[lesson04](/lessons/lesson04/)） |
+| テストプロセス（test process） | 計画から完了までのテスト活動のまとまり。テスト目的を達成する確率を高めるもので、状況に合わせて調整できる（[lesson04](/lessons/lesson04/)） |
+| テスト計画（test planning） | テスト目的を定め、制約の中で最も効果的に達成できるアプローチを選ぶ活動（[lesson04](/lessons/lesson04/)、[lesson22](/lessons/lesson22/)） |
+| テストモニタリング（test monitoring） | テスト活動を継続的に確認し、実際の進捗を計画と比べる活動。集めた情報は、終了基準を満たしているかの測定にも使う（[lesson04](/lessons/lesson04/)、[lesson26](/lessons/lesson26/)） |
+| テストコントロール（test control） | モニタリングで集めた情報をもとに、テスト目的の達成に必要な指示や補正を行う活動（[lesson04](/lessons/lesson04/)、[lesson26](/lessons/lesson26/)） |
+| テスト分析（test analysis） | 「何をテストするか」に答える活動。テストベースを調べてテストできるフィーチャーを見つけ、テスト条件を定義して優先順位を付ける（[lesson04](/lessons/lesson04/)） |
+| テスト設計（test design） | 「どのようにテストするか」に答える活動。テスト条件をもとに、テストケースなどのテストウェアを作る（[lesson04](/lessons/lesson04/)） |
+| テスト実装（test implementation） | テスト実行に必要なテストウェアをそろえ、テスト環境を構築する活動（[lesson04](/lessons/lesson04/)） |
+| テスト実行（test execution） | テスト実行スケジュールに沿ってテストを走らせ、実際の結果を期待結果と比べて記録する活動（[lesson04](/lessons/lesson04/)） |
+| テスト完了（test completion） | リリースやイテレーションの終わりなどの節目で、テストウェアの引き渡し、教訓の整理、テスト完了レポートの作成を行う活動（[lesson04](/lessons/lesson04/)、[lesson26](/lessons/lesson26/)） |
 | テストベース（test basis） | テスト条件やテストケースを導出するもとになる情報（要件、設計、コードなど）（[lesson04](/lessons/lesson04/)） |
 | テスト条件（test condition） | テスト分析で識別する、テストで確認すべきテスト対象の側面（[lesson04](/lessons/lesson04/)） |
 | テストケース（test case） | テスト条件に基づいて作成する、入力・事前条件・期待結果などのセット（[lesson04](/lessons/lesson04/)） |
-| テストプロシジャー（test procedure） | テストケースを実行の観点で編成したもの。多くの場合テストスイートにまとめる（[lesson04](/lessons/lesson04/)） |
-| テストウェア（testware） | テスト活動の出力となる作業成果物（テスト計画書、テストケース、テストデータ、テスト結果記録、テストレポートなど）（[lesson04](/lessons/lesson04/)） |
+| テストデータ（test data） | テスト実行に使うデータ。必要なデータの要件はテスト設計で決め、データそのものはテスト実装で用意する（[lesson04](/lessons/lesson04/)） |
+| テストプロシジャー（test procedure） | 複数のテストケースを、実行する順に並べたもの。多くの場合テストスイートにまとめる（[lesson04](/lessons/lesson04/)） |
+| テストスイート（test suite） | まとめて実行するテストプロシジャーなどの集まり（[lesson04](/lessons/lesson04/)） |
+| テストウェア（testware） | テスト活動で作られる作業成果物。テスト計画書、テスト条件、テストケース、テストデータ、欠陥レポート、テスト完了レポートなど（[lesson04](/lessons/lesson04/)） |
+| テスト結果（test result） | テストを実行して得られた結果。QC では欠陥の修正に、QA ではプロセスのフィードバックに使う（[lesson02](/lessons/lesson02/)、[lesson04](/lessons/lesson04/)） |
 | トレーサビリティ（traceability） | テストベースの各要素とテストウェア・テスト結果・検出した欠陥との間のつながりを追跡できること（[lesson04](/lessons/lesson04/)） |
 
-### テストに必要なスキルとチーム
+### テストの役割・スキル・チーム
 
 | 用語 | 説明 |
 |------|------|
+| テストマネジメントをする役割 | テストプロセス、テストチーム、テスト活動のリーダーシップに責任を持つ役割。テスト計画、モニタリングとコントロール、テスト完了に重点を置く（[lesson04](/lessons/lesson04/)） |
+| テストをする役割 | テストのエンジニアリング面（技術的側面）に責任を持つ役割。テスト分析・設計・実装・実行に重点を置く（[lesson04](/lessons/lesson04/)） |
 | スキル（skill） | 知識・実践・適性に基づいて何かをうまく行う能力（[lesson05](/lessons/lesson05/)） |
-| 確証バイアス（confirmation bias） | 現在持っている信念と異なる情報を受け入れにくくなる傾向。欠陥報告の受け止め方に影響する（[lesson05](/lessons/lesson05/)） |
+| 確証バイアス（confirmation bias） | いま信じていることと食い違う情報を受け入れにくくなる傾向。欠陥の報告の受け止め方に影響する（[lesson05](/lessons/lesson05/)） |
 | チーム全体アプローチ（whole-team approach） | 必要な知識とスキルを持つメンバーなら誰がどのタスクを担当してもよく、全員が品質に責任を持つという考え方。XP に由来する（[lesson05](/lessons/lesson05/)） |
 | エクストリームプログラミング（XP） | アジャイル開発手法の1つ。チーム全体アプローチの由来（[lesson05](/lessons/lesson05/)） |
-| テストの独立性（independence of testing） | テストを行う人が作業成果物の作成者からどれだけ離れているかの度合い。認知バイアスの違いにより欠陥発見の効果を高める（[lesson05](/lessons/lesson05/)） |
+| テストの独立性（independence of testing） | テストする人が、作業成果物の作成者からどれだけ離れているかの度合い。ある程度の独立性があると、認知バイアスの違いから欠陥をより効果的に見つけられる（[lesson05](/lessons/lesson05/)） |
 
 ## 第2章 ソフトウェア開発ライフサイクル全体を通してのテスト
 
@@ -83,39 +90,40 @@ JSTQB Foundation Level で押さえておきたい重要用語を、全 30 レ�
 
 | 用語 | 説明 |
 |------|------|
-| SDLCモデル（software development lifecycle model） | ソフトウェア開発プロセスを抽象的かつハイレベルに表現したもの。開発フェーズや活動の種類の論理的・時系列的な関連を定義する（[lesson06](/lessons/lesson06/)） |
-| シーケンシャル開発モデル（sequential development model） | 開発フェーズを順に進める SDLC モデル。ウォーターフォールモデルや V 字モデルが例（[lesson06](/lessons/lesson06/)） |
-| イテレーティブ開発モデル（iterative development model） | 開発を繰り返しのサイクルで進める SDLC モデル。スパイラルモデルやプロトタイピングが例（[lesson06](/lessons/lesson06/)） |
-| インクリメンタル開発モデル（incremental development model） | システムを増分として少しずつ積み上げる SDLC モデル。統一プロセスが例（[lesson06](/lessons/lesson06/)） |
-| テストファーストアプローチ（test-first approach） | コードを書く前にテストケースを定義するアプローチ。TDD・ATDD・BDD が該当する（[lesson06](/lessons/lesson06/)） |
-| TDD（テスト駆動開発） | テストケースを通じてコーディングを導くアプローチ。テストを書き、テストを満たすコードを書き、リファクタリングする（[lesson06](/lessons/lesson06/)） |
-| BDD（振る舞い駆動開発） | 望ましい振る舞いを自然言語のテストケースで表現するアプローチ。通常は Given/When/Then 形式を使う（[lesson06](/lessons/lesson06/)） |
+| SDLCモデル（ソフトウェア開発ライフサイクルモデル、software development lifecycle model） | ソフトウェア開発プロセスを、細部を省いて抽象的に表したもの。開発のフェーズや活動が、どのような順序と関係で並ぶかを定める（[lesson06](/lessons/lesson06/)） |
+| シーケンシャル開発モデル（sequential development model） | フェーズを1つずつ順番に実行して、システムを完成させる SDLC モデル。ウォーターフォールモデルや V 字モデルが例（[lesson06](/lessons/lesson06/)） |
+| イテレーティブ開発モデル（iterative development model） | 開発をいくつもの反復（イテレーション）に分け、反復を重ねながら進める SDLC モデル。スパイラルモデルやプロトタイピングが例（[lesson06](/lessons/lesson06/)） |
+| インクリメンタル開発モデル（incremental development model） | 機能を少しずつ追加して、プロダクトを段階的に大きくしていく SDLC モデル。統一プロセスが例（[lesson06](/lessons/lesson06/)） |
+| テストファーストアプローチ（test-first approach） | コードを書く前にテストケースを用意し、それを手がかりに開発を進めるアプローチ。TDD・ATDD・BDD が当てはまる（[lesson06](/lessons/lesson06/)） |
+| TDD（テスト駆動開発、test-driven development） | テストケースを手がかりにコーディングを進めるアプローチ。テストを書き、それを満たすコードを書き、テストとコードをリファクタリングする（[lesson06](/lessons/lesson06/)） |
+| BDD（振る舞い駆動開発、behavior-driven development） | 望ましい振る舞いを自然言語のテストケースで表現するアプローチ。通常は Given/When/Then 形式を使う（[lesson06](/lessons/lesson06/)） |
 
 ### DevOpsとシフトレフト
 
 | 用語 | 説明 |
 |------|------|
-| DevOps | 開発（テストを含む）と運用が共通のゴールの達成に向けて協力し、相乗効果を生み出すことを目指す組織的アプローチ（[lesson07](/lessons/lesson07/)） |
-| 継続的インテグレーション（CI） | コードのサブミットのたびに、ビルド・静的解析・自動コンポーネントテストなどを自動で実行する技術的な実践（[lesson07](/lessons/lesson07/)） |
-| 継続的デリバリー（CD） | ビルドからリリースまでの流れを自動化し、ソフトウェアをいつでもリリースできる状態に保つ技術的な実践（[lesson07](/lessons/lesson07/)） |
-| デリバリーパイプライン | ビルド・テスト・リリースの流れを自動化した一連の仕組み。DevOps で高品質なコードを速く届ける土台となる（[lesson07](/lessons/lesson07/)） |
+| DevOps | 開発と運用の間のギャップを埋め、協力して共通のゴールを目指す組織的アプローチ。ここでいう開発にはテストも含まれる（[lesson07](/lessons/lesson07/)） |
+| 継続的インテグレーション（CI、continuous integration） | コードの変更がサブミットされるたびに、すぐに統合してテストする実践。静的解析や自動コンポーネントテストなどを組み込む（[lesson07](/lessons/lesson07/)） |
+| 継続的デリバリー（CD、continuous delivery） | コードの変更を自動でビルド・テストし、本番環境へリリースできる状態まで準備する実践（[lesson07](/lessons/lesson07/)） |
+| デリバリーパイプライン（delivery pipeline） | コードの変更をビルド・テスト・リリースへと自動で進める一連の流れ（[lesson07](/lessons/lesson07/)） |
 | シフトレフト（shift left） | 早期テストの原則にもとづき、テストを SDLC のより早い段階で行うアプローチ（[lesson07](/lessons/lesson07/)） |
-| ふりかえり（retrospective） | 何が成功したか・何を改善できるかをチームで話し合い、プロセスの継続的改善につなげるミーティング（[lesson07](/lessons/lesson07/)） |
+| ふりかえり（retrospective、レトロスペクティブ） | 何が成功したか・何を改善できるかをチームで話し合い、プロセスの継続的改善につなげるミーティング（[lesson07](/lessons/lesson07/)） |
 
 ### テストレベル
 
 | 用語 | 説明 |
 |------|------|
-| テストレベル（test level） | 系統的にまとめてマネジメントしていくテスト活動のグループ。開発段階に応じたテストプロセスのインスタンス（[lesson08](/lessons/lesson08/)） |
-| コンポーネントテスト（component testing） | コンポーネントを単独でテストすることに焦点を当てるテストレベル。ユニットテストとも呼ぶ（[lesson08](/lessons/lesson08/)） |
+| テストレベル（test level） | 開発の段階に対応づけてまとめ、マネジメントするテスト活動のグループ。シラバスは、コンポーネントテストから受け入れテストまでの5つを説明している（[lesson08](/lessons/lesson08/)） |
+| コンポーネントテスト（component testing） | 個々のコンポーネントを単独で確かめるテストレベル。ユニットテストとも呼び、通常は開発担当者が実施する（[lesson08](/lessons/lesson08/)） |
+| 統合テスト（integration testing） | コンポーネント間やシステム間の相互作用に焦点を当てるテスト。コンポーネント統合テストとシステム統合テストがある（[lesson08](/lessons/lesson08/)） |
 | コンポーネント統合テスト（component integration testing） | コンポーネント間のインターフェースと相互処理に焦点を当てるテストレベル。ユニット統合テストとも呼ぶ（[lesson08](/lessons/lesson08/)） |
-| システムテスト（system testing） | システムやプロダクト全体の振る舞いや能力の全般に焦点を当てるテストレベル（[lesson08](/lessons/lesson08/)） |
-| システム統合テスト（system integration testing） | テスト対象システムと他のシステムや外部サービスとのインターフェースに焦点を当てるテストレベル（[lesson08](/lessons/lesson08/)） |
-| 受け入れテスト（acceptance testing） | 妥当性確認と、デプロイの準備ができていることの実証に焦点を当てるテストレベル（[lesson08](/lessons/lesson08/)） |
-| ユーザー受け入れテスト（user acceptance testing、UAT） | 想定ユーザーがビジネスニーズの充足を確認する受け入れテストの形態（[lesson08](/lessons/lesson08/)） |
-| 運用受け入れテスト（operational acceptance testing） | 運用担当者やシステム管理者が運用面を確認する受け入れテストの形態（[lesson08](/lessons/lesson08/)） |
-| アルファテスト（alpha testing） | 開発組織側の環境で実施する受け入れテストの形態（[lesson08](/lessons/lesson08/)） |
-| ベータテスト（beta testing） | ユーザー自身の環境で実施する受け入れテストの形態（[lesson08](/lessons/lesson08/)） |
+| システムテスト（system testing） | システムやプロダクトの全体を対象に、振る舞いと能力を確かめるテストレベル（[lesson08](/lessons/lesson08/)） |
+| システム統合テスト（system integration testing） | テスト対象のシステムと、他のシステムや外部サービスとのつながりを確かめるテストレベル（[lesson08](/lessons/lesson08/)） |
+| 受け入れテスト（acceptance testing） | ビジネスニーズを満たすこと（妥当性確認）と、デプロイできる状態にあることを確かめるテストレベル。想定ユーザーが実施するのが理想（[lesson08](/lessons/lesson08/)） |
+| ユーザー受け入れテスト（user acceptance testing、UAT） | 受け入れテストの形式の1つ。想定ユーザーが、ビジネスニーズを満たしているかを確かめる（[lesson08](/lessons/lesson08/)） |
+| 運用受け入れテスト（operational acceptance testing） | 受け入れテストの形式の1つ。運用担当者やシステム管理者が、運用できるかを確かめる（[lesson08](/lessons/lesson08/)） |
+| アルファテスト（alpha testing） | 受け入れテストの形式の1つ。開発組織側の環境で実施する（[lesson08](/lessons/lesson08/)） |
+| ベータテスト（beta testing） | 受け入れテストの形式の1つ。ユーザー自身の環境で実施する（[lesson08](/lessons/lesson08/)） |
 | テストハーネス（test harness） | コンポーネントを単独で実行するために、スタブやドライバーなどを組み合わせて用意するテスト環境（[lesson08](/lessons/lesson08/)） |
 
 ### テストタイプと確認・リグレッションテスト
@@ -126,19 +134,19 @@ JSTQB Foundation Level で押さえておきたい重要用語を、全 30 レ�
 | 機能テスト（functional testing） | テスト対象が「何」をすべきかを評価するテスト。機能完全性・機能正確性・機能適切性をチェックする（[lesson09](/lessons/lesson09/)） |
 | 非機能テスト（non-functional testing） | システムが「どのようにうまく振る舞うか」を評価するテスト。性能効率性・使用性・信頼性・セキュリティなどの品質特性をチェックする（[lesson09](/lessons/lesson09/)） |
 | ISO/IEC 25010 | 非機能ソフトウェア品質特性を分類している標準。性能効率性・互換性・使用性・信頼性・セキュリティ・保守性・移植性を挙げている（[lesson09](/lessons/lesson09/)） |
-| ブラックボックステスト（black-box testing） | 仕様に基づき、テスト対象の外から見える振る舞いを示すドキュメントからテストを導出するテスト（[lesson09](/lessons/lesson09/)） |
-| ホワイトボックステスト（white-box testing） | 構造に基づき、コードやアーキテクチャーなどの実装・内部構造からテストを導出するテスト（[lesson09](/lessons/lesson09/)） |
-| 確認テスト（confirmation testing） | 元の欠陥が正常に修正されたことを確認するテスト（[lesson09](/lessons/lesson09/)） |
-| リグレッションテスト（regression testing） | すでに確認テスト済みの修正を含め、変更が悪影響（デグレード）を引き起こしていないことを確認するテスト（[lesson09](/lessons/lesson09/)） |
-| 影響度分析（impact analysis） | ソフトウェアのどの部分が変更の影響を受けるかを示す分析。リグレッションテストの範囲の最適化に役立つ（[lesson09](/lessons/lesson09/)） |
+| ブラックボックステスト（black-box testing） | 仕様に基づくテスト。内部構造は見ずに、外から見える振る舞いを示すドキュメントからテストを導出する（[lesson09](/lessons/lesson09/)） |
+| ホワイトボックステスト（white-box testing） | 構造に基づくテスト。コードやアーキテクチャーなど、実装や内部構造からテストを導出する（[lesson09](/lessons/lesson09/)） |
+| 確認テスト（confirmation testing） | 欠陥の修正が正しく行われ、元の欠陥がなくなったことを確かめるテスト（[lesson09](/lessons/lesson09/)） |
+| リグレッションテスト（regression testing） | 変更が悪影響（デグレード）を起こしていないことを確かめるテスト。確認テストを終えた修正による影響も確かめる（[lesson09](/lessons/lesson09/)） |
+| 影響度分析（impact analysis） | 変更の影響がソフトウェアのどの部分に及ぶかを調べる分析。リグレッションテストの範囲を絞り込むのに役立つ（[lesson09](/lessons/lesson09/)、[lesson10](/lessons/lesson10/)） |
 
 ### メンテナンステスト
 
 | 用語 | 説明 |
 |------|------|
-| メンテナンステスト（maintenance testing） | 運用中のシステムやその環境への変更に対して行うテスト。計画的なリリース/デプロイと計画外のリリース/デプロイの両方を含む（[lesson10](/lessons/lesson10/)） |
-| メンテナンス（maintenance、保守） | リリース後のシステムに変更を加える活動。修正を伴うもの、環境の変化に適応するもの、パフォーマンスや保守性を改善するものなどがある（[lesson10](/lessons/lesson10/)） |
-| ホットフィックス（hotfix） | 計画外のリリース/デプロイによる緊急の修正（[lesson10](/lessons/lesson10/)） |
+| メンテナンステスト（maintenance testing） | 運用中のシステムやその環境への変更に対して行うテスト。計画的なリリース/デプロイと、ホットフィックスのような計画外のものの両方が対象（[lesson10](/lessons/lesson10/)） |
+| メンテナンス（maintenance、保守） | リリース後のシステムに変更を加える活動。欠陥の修正、環境の変化への適応、パフォーマンスや保守性の改善などを行う（[lesson10](/lessons/lesson10/)） |
+| ホットフィックス（hotfix） | 計画外で行うリリース/デプロイ。緊急の修正などで行う（[lesson10](/lessons/lesson10/)） |
 
 ## 第3章 静的テスト
 
@@ -147,34 +155,34 @@ JSTQB Foundation Level で押さえておきたい重要用語を、全 30 レ�
 | 用語 | 説明 |
 |------|------|
 | 静的テスト（static testing） | ソフトウェアを実行せずに作業成果物を評価するテスト。レビューと静的解析を含む（[lesson11](/lessons/lesson11/)） |
-| 動的テスト（dynamic testing） | ソフトウェアの実行を伴うテスト。故障を引き起こし、その後の分析によって欠陥を特定する（[lesson11](/lessons/lesson11/)） |
-| 静的解析（static analysis） | ツールを用いた作業成果物の評価。テストケースが不要で、対象には構造（モデル、コード、正式な構文を持つテキストなど）が必要（[lesson11](/lessons/lesson11/)） |
+| 動的テスト（dynamic testing） | ソフトウェアを実行するテスト。故障を起こし、その原因の欠陥を後の分析で突き止める（[lesson11](/lessons/lesson11/)） |
+| 静的解析（static analysis） | ツールを使って作業成果物を評価すること。テストケースは不要だが、モデルやコード、正式な構文を持つテキストのように、対象に構造が必要（[lesson11](/lessons/lesson11/)） |
 | 作業成果物（work product） | 開発やテストの過程で作成される成果物。要件仕様書・ソースコード・テスト計画書・契約書・モデルなど（[lesson11](/lessons/lesson11/)） |
 
 ### レビュープロセス
 
 | 用語 | 説明 |
 |------|------|
-| レビュー（review） | 作業成果物を評価してフィードバックを得る、静的テストの一種（[lesson12](/lessons/lesson12/)） |
-| 不正（anomaly） | 期待から逸脱していると識別された事項。分析と議論の結果、欠陥と判断されるとは限らない（[lesson12](/lessons/lesson12/)） |
-| マネージャー（manager） | 何をレビューするかを決定し、人員や時間などのリソースを提供する役割（[lesson12](/lessons/lesson12/)） |
-| 作成者（author） | レビュー対象の作業成果物を作成し、修正する役割（[lesson12](/lessons/lesson12/)） |
-| モデレーター（moderator） | レビューミーティングを効果的に運営する役割。ファシリテーターとも呼ばれる（[lesson12](/lessons/lesson12/)） |
-| 書記（scribe） | 不正の取りまとめとレビュー情報の記録を担う役割。記録係とも呼ばれる（[lesson12](/lessons/lesson12/)） |
-| レビューア（reviewer） | 作業成果物の品質を精査し、レビューを実施する役割（[lesson12](/lessons/lesson12/)） |
-| レビューリーダー（review leader） | 参加者と開催の日時・場所を決め、レビューの全体的な責任を負う役割（[lesson12](/lessons/lesson12/)） |
-| チェックリストベースドレビュー（checklist-based reviewing） | あらかじめ用意した項目のリストを手がかりに作業成果物を精査するレビュー技法（[lesson12](/lessons/lesson12/)） |
-| シナリオベースドレビュー（scenario-based reviewing） | 想定するシナリオに沿って作業成果物を精査するレビュー技法（[lesson12](/lessons/lesson12/)） |
+| レビュー（review） | 作業成果物を評価してフィードバックを得る、静的テストの一種（[lesson12](/lessons/lesson12/)、[lesson11](/lessons/lesson11/)） |
+| 不正（anomaly） | 期待と違うと識別された事項。分析と議論の結果、欠陥ではないと判断されることもある（[lesson12](/lessons/lesson12/)、[lesson28](/lessons/lesson28/)） |
+| マネージャー（manager） | レビューの対象を決め、人員や時間を割り当てる役割（[lesson12](/lessons/lesson12/)） |
+| 作成者（author） | レビューを受ける作業成果物を作り、修正する役割（[lesson12](/lessons/lesson12/)） |
+| モデレーター（moderator） | レビューミーティングが効果的に進むようにする役割。時間のマネジメントや、自由に発言できる環境づくりも担う。ファシリテーターとも呼ぶ（[lesson12](/lessons/lesson12/)） |
+| 書記（scribe） | レビューアから集まった不正を取りまとめ、決定事項などのレビュー情報を記録する役割。記録係とも呼ぶ（[lesson12](/lessons/lesson12/)） |
+| レビューア（reviewer） | レビューを実施し、作業成果物の不正を見つける役割（[lesson12](/lessons/lesson12/)） |
+| レビューリーダー（review leader） | レビュー全体に責任を負い、参加者と日時・場所を決める役割（[lesson12](/lessons/lesson12/)） |
+| チェックリストベースドレビュー（checklist-based reviewing） | 質問や確認項目のリストを使って、作業成果物を確認するレビュー技法（[lesson12](/lessons/lesson12/)） |
+| シナリオベースドレビュー（scenario-based reviewing） | 作業成果物が特定のシナリオに対応できるかを確かめるレビュー技法（[lesson12](/lessons/lesson12/)） |
 
 ### レビュー種別
 
 | 用語 | 説明 |
 |------|------|
-| 非形式的レビュー（informal review） | 定義されたプロセスに従わず、正式にドキュメント化されたアウトプットを必要としないレビュー。主な目的は不正の検出（[lesson13](/lessons/lesson13/)） |
+| 非形式的レビュー（informal review） | 決まったプロセスに従わず、結果の正式な文書化も必要としないレビュー。主な目的は不正の検出（[lesson13](/lessons/lesson13/)） |
 | ウォークスルー（walkthrough） | 作成者が主導するレビュー。教育・合意形成・新しいアイデアの創出など、幅広い目的を達成できる（[lesson13](/lessons/lesson13/)） |
 | テクニカルレビュー（technical review） | 技術的に適格なレビューアが実施し、モデレーターが主導するレビュー。技術的な問題に関する合意と判断をめざす（[lesson13](/lessons/lesson13/)） |
-| インスペクション（inspection） | 最も形式的なレビュー。汎用のレビュープロセスに完全に従い、不正の最大数の発見を主な目的とする。メトリクスを収集して SDLC の改善に使用する（[lesson13](/lessons/lesson13/)） |
-| 形式的レビュー（formal review） | 定義されたプロセスに従い、正式にドキュメント化されたアウトプットを伴うレビュー。インスペクションが代表例（[lesson13](/lessons/lesson13/)） |
+| インスペクション（inspection） | 最も形式的なレビュー。レビュープロセスの活動をすべて行い、できるだけ多くの不正を見つけることを主な目的とする。集めたメトリクスは SDLC の改善に使う（[lesson13](/lessons/lesson13/)） |
+| 形式的レビュー（formal review） | 定義されたプロセスに従い、結果を正式に文書化するレビュー。テクニカルレビューやインスペクションが当てはまる（[lesson13](/lessons/lesson13/)） |
 
 ## 第4章 テスト分析と設計
 
@@ -182,70 +190,71 @@ JSTQB Foundation Level で押さえておきたい重要用語を、全 30 レ�
 
 | 用語 | 説明 |
 |------|------|
-| テスト技法（test technique） | テスト分析とテスト設計を支援する手法。比較的少ないながらも十分なテストケースのセットを体系的に開発するのに役立つ（[lesson14](/lessons/lesson14/)） |
-| ブラックボックステスト技法（black-box test technique） | 仕様ベース技法。内部構造を参照せず、仕様に基づく振る舞いの分析からテストを導出する（[lesson14](/lessons/lesson14/)） |
-| ホワイトボックステスト技法（white-box test technique） | 構造ベース技法。テスト対象の内部構造や処理の分析からテストを導出する（[lesson14](/lessons/lesson14/)） |
-| カバレッジアイテム（coverage item） | テスト技法を使ってテスト条件から導出する、カバレッジ測定のもとになる属性や属性の組み合わせ（[lesson14](/lessons/lesson14/)） |
+| テスト技法（test technique） | テスト分析とテスト設計で使う手法。比較的少ない数で十分に確認できるテストケースを、体系的に導き出せる（[lesson14](/lessons/lesson14/)） |
+| ブラックボックステスト技法（black-box test technique） | 内部構造を参照せずに、仕様に書かれた振る舞いからテストを導出する技法。仕様ベース技法とも呼ぶ（[lesson14](/lessons/lesson14/)） |
+| ホワイトボックステスト技法（white-box test technique） | テスト対象の内部構造や処理からテストを導出する技法。構造ベース技法とも呼ぶ（[lesson14](/lessons/lesson14/)） |
+| カバレッジアイテム（coverage item） | テスト技法を使ってテスト条件から導き出す項目で、テストをどこまで実行できたかを測る単位。同値分割法なら同値パーティションが当たる（[lesson14](/lessons/lesson14/)、[lesson04](/lessons/lesson04/)） |
 
 ### 同値分割法
 
 | 用語 | 説明 |
 |------|------|
-| 同値分割法（equivalence partitioning、EP） | すべての要素が同等に処理されることを想定してデータをパーティションに分割し、各パーティションから代表値を選んでテストするブラックボックステスト技法（[lesson15](/lessons/lesson15/)） |
-| 同値パーティション（equivalence partition） | 同じように処理されると想定される値の集合。同値クラスとも呼ぶ。重複せず、空でない集合でなければならない（[lesson15](/lessons/lesson15/)） |
-| 有効パーティション（valid partition） | 有効な値を包含するパーティション。テスト対象が処理すべき値、仕様書に処理が定義されている値と解釈できる（[lesson15](/lessons/lesson15/)） |
-| 無効パーティション（invalid partition） | 無効な値を包含するパーティション。テスト対象が無視または拒絶すべき値、仕様書に処理が定義されていない値と解釈できる（[lesson15](/lessons/lesson15/)） |
-| イーチチョイスカバレッジ（each choice coverage） | 複数のパーティションセットがある場合に、各セットの各パーティションを少なくとも1回テストケースで通すことを要件とする基準。組み合わせは考慮しない（[lesson15](/lessons/lesson15/)） |
+| 同値分割法（equivalence partitioning、EP） | 同じように処理されるはずの値をパーティションにまとめ、各パーティションから代表値を選んで試すブラックボックステスト技法（[lesson15](/lessons/lesson15/)） |
+| 同値パーティション（equivalence partition） | テスト対象が同じように処理すると想定した値の集合。互いに重複させず、空のパーティションも作らない（[lesson15](/lessons/lesson15/)） |
+| 有効パーティション（valid partition） | 有効な値が属するパーティション。テスト対象が処理すべき値、または仕様書に処理が定義されている値を有効とみなす（[lesson15](/lessons/lesson15/)） |
+| 無効パーティション（invalid partition） | 無効な値が属するパーティション。テスト対象が無視または拒絶すべき値、または仕様書に処理が定義されていない値を無効とみなす（[lesson15](/lessons/lesson15/)） |
+| イーチチョイスカバレッジ（each choice coverage） | パーティションのセットが複数あるとき、どのセットのどのパーティションも少なくとも1回はテストする基準。組み合わせは考慮しない（[lesson15](/lessons/lesson15/)） |
 
 ### 境界値分析
 
 | 用語 | 説明 |
 |------|------|
-| 境界値分析（boundary value analysis、BVA） | 同値パーティションの境界を確認することに基づいたブラックボックステスト技法。順序性のあるパーティションにのみ適用できる（[lesson16](/lessons/lesson16/)） |
+| 境界値分析（boundary value analysis、BVA） | 同値パーティションの境界を確認するブラックボックステスト技法。順序づけできるパーティションだけに使える（[lesson16](/lessons/lesson16/)） |
 | 境界値（boundary value） | 順序づけできるパーティションの最小値と最大値（[lesson16](/lessons/lesson16/)） |
-| 2値境界値分析 | 境界値と、隣接するパーティションに属する最も近い隣接値をカバレッジアイテムとする方式（[lesson16](/lessons/lesson16/)） |
-| 3値境界値分析 | 境界値とその両隣の値をカバレッジアイテムとする方式。2値よりも厳密（[lesson16](/lessons/lesson16/)） |
+| 2値境界値分析 | 境界値ごとに、その境界値と、隣のパーティションで最も近い値（隣接値）の2つをカバレッジアイテムとする方式（[lesson16](/lessons/lesson16/)） |
+| 3値境界値分析 | 境界値ごとに、その境界値と両隣の値の3つをカバレッジアイテムとする方式。2値より厳密（[lesson16](/lessons/lesson16/)） |
 
 ### デシジョンテーブルテスト
 
 | 用語 | 説明 |
 |------|------|
-| デシジョンテーブルテスト（decision table testing） | 条件の組み合わせと結果のアクションを表に整理し、各ルールをテストケースでカバーするブラックボックステスト技法（[lesson17](/lessons/lesson17/)） |
-| 条件（condition） | デシジョンテーブルの上部の行。T（真）・F（偽）・—（無関係）・N/A（実行不可能）で値を表す（[lesson17](/lessons/lesson17/)） |
-| アクション（action、デシジョンテーブル） | デシジョンテーブルの下部の行。X は発生すべきこと、空白は発生すべきでないことを表す（[lesson17](/lessons/lesson17/)） |
-| ルール（rule） | デシジョンテーブルの各列。条件の一意な組み合わせと、対応するアクションを定義する（[lesson17](/lessons/lesson17/)） |
-| 制限指定デシジョンテーブル | 条件とアクションの値をすべてブール値（真または偽）で示す表（[lesson17](/lessons/lesson17/)） |
-| 拡張指定デシジョンテーブル | 条件やアクションの一部または全部が複数の値（範囲のある数値、同値パーティション、離散値）を取る表（[lesson17](/lessons/lesson17/)） |
-| 完全なデシジョンテーブル | すべての条件の組み合わせをカバーするのに十分な列を持つ表（[lesson17](/lessons/lesson17/)） |
-| 最小化 | 結果に影響しない条件を持つ列どうしを1つの列に統合して、表を圧縮すること（[lesson17](/lessons/lesson17/)） |
+| デシジョンテーブルテスト（decision table testing） | 条件の組み合わせとアクションの対応を表に整理し、各ルールをテストケースでカバーするブラックボックステスト技法（[lesson17](/lessons/lesson17/)） |
+| 条件（condition） | アクションを左右する事柄。一般に表の上側の行に書く。値は T（真）・F（偽）のほか、—（結果に無関係）と N/A（実行不可能）で表す（[lesson17](/lessons/lesson17/)） |
+| デシジョンテーブルのアクション（アクション、action） | 条件の組み合わせの結果として起きること。一般に表の下側の行に書く。X は発生すべき、空白は発生すべきでないことを表す（[lesson17](/lessons/lesson17/)） |
+| ルール（rule） | デシジョンテーブルの列。条件の一意な組み合わせと、対応するアクションを表す（[lesson17](/lessons/lesson17/)） |
+| 制限指定デシジョンテーブル | 「—」と N/A を除き、条件とアクションの値をすべて真か偽で表すデシジョンテーブル（[lesson17](/lessons/lesson17/)） |
+| 拡張指定デシジョンテーブル | 真偽だけでなく、範囲のある数値・同値パーティション・離散値などを取る条件やアクションを含むデシジョンテーブル（[lesson17](/lessons/lesson17/)） |
+| 完全なデシジョンテーブル | 条件の組み合わせをすべて列に持つデシジョンテーブル。条件の値がすべて真か偽なら、n 個の条件で 2 の n 乗列になる（[lesson17](/lessons/lesson17/)） |
+| 簡略化 | 実行不可能な条件の組み合わせを含む列を削除して、列の数を減らすこと（[lesson17](/lessons/lesson17/)） |
+| 最小化 | いくつかの条件が結果に影響しない列どうしを、「—」を使って1つの列にまとめ、列の数を減らすこと（[lesson17](/lessons/lesson17/)） |
 
 ### 状態遷移テスト
 
 | 用語 | 説明 |
 |------|------|
-| 状態遷移テスト（state transition testing） | 状態遷移図や状態遷移表でシステムの振る舞いをモデル化し、テストケースを導出するブラックボックステスト技法（[lesson18](/lessons/lesson18/)） |
+| 状態遷移テスト（state transition testing） | システムが取り得る状態と遷移を図や表に表し、そこからテストケースを導出するブラックボックステスト技法（[lesson18](/lessons/lesson18/)） |
 | 状態（state） | システムが取り得る状況。状態遷移図では丸角の箱などで表す（[lesson18](/lessons/lesson18/)） |
 | イベント（event） | 遷移のきっかけとなる出来事（[lesson18](/lessons/lesson18/)） |
 | 遷移（transition） | ある状態から別の状態への移り変わり。イベントによって開始され、瞬時に起きることを想定する（[lesson18](/lessons/lesson18/)） |
 | ガード条件（guard condition） | イベントが遷移を引き起こすかどうかを限定する条件。省略できる（[lesson18](/lessons/lesson18/)） |
-| アクション（action、状態遷移） | 遷移によってソフトウェアが起こす動作。省略できる（[lesson18](/lessons/lesson18/)） |
-| 状態遷移表（state table） | 行に状態、列にイベントを置き、セルで遷移を表すモデル。状態遷移図に相当する（[lesson18](/lessons/lesson18/)） |
+| 状態遷移のアクション（アクション、action） | 遷移に伴ってソフトウェアが行う動作。省略できる（[lesson18](/lessons/lesson18/)） |
+| 状態遷移表（state table、状態表） | 行に状態、列にイベントを置き、セルで遷移を表すモデル。状態遷移図と同じ内容を表に書いたもの（[lesson18](/lessons/lesson18/)） |
 | 無効な遷移（invalid transition） | その状態ではそのイベントによる遷移が定義されていない組み合わせ。状態遷移表では空のセルで表す（[lesson18](/lessons/lesson18/)） |
-| 全状態カバレッジ（all states coverage） | 通過した状態の数を状態の総数で割った値。カバレッジアイテムは状態（[lesson18](/lessons/lesson18/)） |
-| 有効遷移カバレッジ（valid transitions coverage） | 通した有効な遷移の数を有効な遷移の総数で割った値。0スイッチカバレッジとも呼ぶ（[lesson18](/lessons/lesson18/)） |
-| 全遷移カバレッジ（all transitions coverage） | 通した有効および無効な遷移の数を、有効および無効な遷移の総数で割った値（[lesson18](/lessons/lesson18/)） |
-| 欠陥のマスキング（defect masking） | ある欠陥が別の欠陥の検出を妨げてしまうこと（[lesson18](/lessons/lesson18/)） |
+| 全状態カバレッジ（all states coverage） | 通過した状態の数を、状態の総数で割った値（[lesson18](/lessons/lesson18/)） |
+| 有効遷移カバレッジ（valid transitions coverage） | 通した有効な遷移の数を、有効な遷移の総数で割った値。0スイッチカバレッジとも呼ぶ（[lesson18](/lessons/lesson18/)） |
+| 全遷移カバレッジ（all transitions coverage） | 「通した有効な遷移の数」と「実行を試みた無効な遷移の数」の合計を、有効・無効を合わせた遷移の総数で割った値（[lesson18](/lessons/lesson18/)） |
+| 欠陥のマスキング（defect masking） | ある欠陥の影響で、別の欠陥が見つからなくなること。防ぐために、1つのテストケースで試す無効な遷移は1つだけにする（[lesson18](/lessons/lesson18/)） |
 
 ### ホワイトボックステスト
 
 | 用語 | 説明 |
 |------|------|
 | ステートメントテスト（statement testing） | 実行可能なステートメントをカバレッジアイテムとし、ステートメントを通すテストケースを設計するホワイトボックステスト技法（[lesson19](/lessons/lesson19/)） |
-| ステートメントカバレッジ（statement coverage） | 通過したステートメント数を実行可能なステートメントの総数で割った値。パーセンテージで表す（[lesson19](/lessons/lesson19/)） |
-| ブランチ（branch） | 制御フローグラフの2つのノード間の制御の遷移。無条件のものと条件付きのものがある（[lesson19](/lessons/lesson19/)） |
+| ステートメントカバレッジ（statement coverage） | テストケースで通過したステートメントの数を、実行可能なステートメントの総数で割った値（[lesson19](/lessons/lesson19/)） |
+| ブランチ（branch） | 制御フローグラフで、あるノードから別のノードへ制御が移ること。無条件のものと条件付きのものがある（[lesson19](/lessons/lesson19/)） |
 | ブランチテスト（branch testing） | ブランチをカバレッジアイテムとし、ブランチを通過するテストケースを設計するホワイトボックステスト技法（[lesson19](/lessons/lesson19/)） |
-| ブランチカバレッジ（branch coverage） | 通したブランチの数をブランチの総数で割った値。パーセンテージで表す。100% でステートメントカバレッジ100%も保証する（[lesson19](/lessons/lesson19/)） |
-| 制御フローグラフ（control flow graph） | ステートメントが実行されうる順序を、ノードとノード間の遷移で表した図（[lesson19](/lessons/lesson19/)） |
+| ブランチカバレッジ（branch coverage） | テストケースで通したブランチの数を、ブランチの総数で割った値。100% なら、ステートメントカバレッジも 100% になる（[lesson19](/lessons/lesson19/)） |
+| 制御フローグラフ（control flow graph） | ステートメントをノードで、次に実行が移る先を矢印で表した図（[lesson19](/lessons/lesson19/)） |
 | ドライラン（dry run） | コードを実行せずに机上で動きを追う作業。ホワイトボックステスト技法を静的テストに使う例（[lesson19](/lessons/lesson19/)） |
 
 ### 経験ベースのテスト技法
@@ -255,26 +264,29 @@ JSTQB Foundation Level で押さえておきたい重要用語を、全 30 レ�
 | 経験ベースのテスト技法（experience-based test technique） | テスト担当者の知識と経験を活用してテストを導出する技法。エラー推測・探索的テスト・チェックリストベースドテストが代表（[lesson20](/lessons/lesson20/)） |
 | エラー推測（error guessing） | エラー・欠陥・故障の発生を、テスト担当者の知識に基づいて予測する技法（[lesson20](/lessons/lesson20/)） |
 | フォールト攻撃（fault attack） | エラー推測を系統的に実施するアプローチ。想定されるエラー・欠陥・故障のリストを作成または入手し、それらを狙うテストケースを設計する（[lesson20](/lessons/lesson20/)） |
-| 探索的テスト（exploratory testing） | テスト担当者がテスト対象について学習しながら、テストケースを同時に設計・実行・評価するテスト（[lesson20](/lessons/lesson20/)） |
-| セッションベースドテスト（session-based testing） | 探索的テストを体系的に行うアプローチ。あらかじめ決められた時間枠内で、テストチャーターに従ってテストする（[lesson20](/lessons/lesson20/)） |
-| テストチャーター（test charter） | テストセッションで達成すべきテスト目的を記述したもの。テスト設計の作業成果物の1つ（[lesson20](/lessons/lesson20/)） |
-| デブリーフィング（debriefing） | テストセッションの後に、テスト担当者とテスト結果に関心を持つステークホルダーとの間で行う議論（[lesson20](/lessons/lesson20/)） |
-| テストセッションシート（test session sheet） | テストセッション中に実行した手順や発見した事象を文書化するためのシート（[lesson20](/lessons/lesson20/)） |
-| チェックリストベースドテスト（checklist-based testing） | チェックリストに挙げたテスト条件をカバーするように、テストケースを設計・実装・実行する技法（[lesson20](/lessons/lesson20/)） |
+| 探索的テスト（exploratory testing） | テスト対象について学びながら、テストケースの設計・実行・評価を同時に進めるテスト（[lesson20](/lessons/lesson20/)） |
+| セッションベースドテスト（session-based testing） | 探索的テストを、決めた時間枠の中でテストチャーターに従って進めるアプローチ（[lesson20](/lessons/lesson20/)） |
+| テストチャーター（test charter） | テストセッションで達成したいテスト目的を書いたもの。テスト設計の作業成果物の1つ（[lesson20](/lessons/lesson20/)、[lesson04](/lessons/lesson04/)） |
+| デブリーフィング（debriefing） | テストセッションの後に、テスト担当者とステークホルダーがテスト結果について話し合うこと（[lesson20](/lessons/lesson20/)） |
+| テストセッションシート（test session sheet） | テストセッションで実行した手順や見つけた事象を記録するシート（[lesson20](/lessons/lesson20/)） |
+| チェックリストベースドテスト（checklist-based testing） | チェックリストに挙げたテスト条件を確かめるように、テストケースを設計・実装・実行する技法（[lesson20](/lessons/lesson20/)） |
 
-### 協働的テストアプローチ
+### コラボレーションベースのテストアプローチ
 
 | 用語 | 説明 |
 |------|------|
-| ユーザーストーリー（user story） | ユーザーや購入者にとって価値のある機能を表したもの。「役割・達成するゴール・ビジネス価値」の形式で書くのが最も一般的（[lesson21](/lessons/lesson21/)） |
-| 3つのC | ユーザーストーリーの3つの重要な側面。カード（記述する媒体）・会話（使い方の説明）・確認（受け入れ基準）（[lesson21](/lessons/lesson21/)） |
+| コラボレーションベースのテストアプローチ（collaboration-based test approach） | 関係者のコラボレーションとコミュニケーションによって、欠陥を見つけるだけでなく回避することにも焦点を当てるアプローチ（[lesson21](/lessons/lesson21/)） |
+| ユーザーストーリー（user story） | ユーザーや購入者にとって価値のある機能を表したもの。「役割・達成するゴール・ビジネス価値」の順で書く形式が最も一般的（[lesson21](/lessons/lesson21/)） |
+| 3つのC | ユーザーストーリーの3つの側面。カード（ストーリーを書く媒体）・会話（使い方の説明）・確認（受け入れ基準）（[lesson21](/lessons/lesson21/)） |
 | INVEST | 優れたユーザーストーリーの基準。独立性・交渉可能・価値がある・見積り可能・小さい・テスト可能（[lesson21](/lessons/lesson21/)） |
-| 受け入れ基準（acceptance criteria） | ユーザーストーリーの実装をステークホルダーが受け入れるために満たさなければならない条件。テスト条件とみなせる（[lesson21](/lessons/lesson21/)） |
+| 受け入れ基準（acceptance criteria） | ステークホルダーに受け入れてもらうために、ユーザーストーリーの実装が満たすべき条件。テスト条件とみなせる（[lesson21](/lessons/lesson21/)） |
 | シナリオ指向 | 受け入れ基準の形式の1つ。Given/When/Then 形式のように振る舞いの流れで記述する（[lesson21](/lessons/lesson21/)） |
 | ルール指向 | 受け入れ基準の形式の1つ。箇条書きの検証リストや入出力マッピングの表形式で記述する（[lesson21](/lessons/lesson21/)） |
-| 受け入れテスト駆動開発（ATDD） | 受け入れ基準からテストケースを導出し、ユーザーストーリーの実装前に作成するテストファーストアプローチ（[lesson21](/lessons/lesson21/)） |
-| 実例 | 受け入れ基準に基づくテストケースが示す、ソフトウェアがどのように動作するかの例。実例とテストケースは互換的に使われる（[lesson21](/lessons/lesson21/)） |
-| 実行可能な要件（executable requirements） | 自動化された受け入れテストが果たす役割。要件をテストとして実行し、満たされているかを確認できる（[lesson21](/lessons/lesson21/)） |
+| 受け入れテスト駆動開発（ATDD、acceptance test-driven development） | 受け入れ基準からテストケースを導出し、ユーザーストーリーを実装する前に作成するテストファーストアプローチ（[lesson21](/lessons/lesson21/)、[lesson06](/lessons/lesson06/)） |
+| ポジティブテスト（正常系） | 例外やエラー条件のない、正しい動作を確認するテスト。ATDD ではこちらを先に作る（[lesson21](/lessons/lesson21/)） |
+| ネガティブテスト（異常系、negative testing） | 無効な入力やエラー条件などでの動作を確認するテスト。ATDD ではポジティブテストの後に作る（[lesson21](/lessons/lesson21/)） |
+| 実例（example） | 受け入れ基準をもとに作ったテストケースのこと。ソフトウェアの動作の例とみなせるため、「実例」と「テストケース」は区別せずに使うことが多い（[lesson21](/lessons/lesson21/)） |
+| 実行可能な要件（executable requirements） | 自動化した受け入れテストのこと。要件をテストとして実行し、満たされているかを確認できる（[lesson21](/lessons/lesson21/)） |
 
 ## 第5章 テスト活動のマネジメント
 
@@ -282,39 +294,39 @@ JSTQB Foundation Level で押さえておきたい重要用語を、全 30 レ�
 
 | 用語 | 説明 |
 |------|------|
-| テスト計画書（test plan） | テストプロジェクトの目的・リソース・プロセスを表すドキュメント（[lesson22](/lessons/lesson22/)） |
+| テスト計画書（test plan） | テストの目的と、それを達成するためのリソースやプロセスを書いたドキュメント（[lesson22](/lessons/lesson22/)） |
 | テストアプローチ（test approach） | テストの進め方の選択。テストレベル・テストタイプ・テスト技法・開始基準と終了基準などを含む、テスト計画書の一項目（[lesson22](/lessons/lesson22/)） |
-| リスクレジスター（risk register） | プロダクトリスクやプロジェクトリスクを列挙したもの。テスト計画書の典型的な内容の1つ（[lesson22](/lessons/lesson22/)） |
-| リリース計画（release planning） | プロダクトのリリースを見据えた計画。プロダクトバックログを定義・再定義する（[lesson22](/lessons/lesson22/)） |
-| イテレーション計画（iteration planning） | 1回のイテレーションの終わりを見据えた計画。イテレーションバックログを考慮する（[lesson22](/lessons/lesson22/)） |
-| プロダクトバックログ（product backlog） | プロダクトに対する要求（ユーザーストーリーなど）を並べたリスト。リリース計画で定義・再定義する（[lesson22](/lessons/lesson22/)） |
-| イテレーションバックログ（iteration backlog） | 1回のイテレーションで取り組むアイテムのリスト。イテレーション計画で考慮する（[lesson22](/lessons/lesson22/)） |
+| リスクレジスター（risk register） | 識別したリスクを、可能性・影響・軽減の情報とともに列挙したもの。多くの場合テスト計画書に含める（[lesson22](/lessons/lesson22/)、[lesson04](/lessons/lesson04/)） |
+| リリース計画（release planning） | プロダクトのリリースまでを見通す計画。プロダクトバックログを定義し、見直す（[lesson22](/lessons/lesson22/)） |
+| イテレーション計画（iteration planning） | 1回のイテレーションの終わりまでを見通す計画。イテレーションバックログを扱う（[lesson22](/lessons/lesson22/)） |
+| プロダクトバックログ（product backlog） | プロダクトに対する要求（ユーザーストーリーなど）を並べたリスト。リリース計画で定義し、見直す（[lesson22](/lessons/lesson22/)） |
+| イテレーションバックログ（iteration backlog） | 1回のイテレーションで取り組むアイテムのリスト。イテレーション計画で扱う（[lesson22](/lessons/lesson22/)） |
 | 試験性（testability） | テストのしやすさ。イテレーション計画でテスト担当者がユーザーストーリーについて判断する（[lesson22](/lessons/lesson22/)） |
 
 ### 開始基準・終了基準と見積り
 
 | 用語 | 説明 |
 |------|------|
-| 開始基準（entry criteria） | ある活動を始めるための事前条件を定義したもの。満たされないと活動がより困難・長期・高コスト・高リスクになる（[lesson23](/lessons/lesson23/)） |
-| 終了基準（exit criteria） | 活動の完了を宣言するために何を達成しなければならないかを定義したもの（[lesson23](/lessons/lesson23/)） |
-| 完了（done）の定義 | アジャイルソフトウェア開発での終了基準の呼び方。リリース可能なアイテムに対するチームの客観的なメトリクスを定義する（[lesson23](/lessons/lesson23/)） |
-| 準備完了（Ready）の定義 | ユーザーストーリーが開発またはテスト活動を開始するために満たすべき開始基準の呼び方（[lesson23](/lessons/lesson23/)） |
-| テスト工数の見積り | テストプロジェクトの目的を達成するために必要なテスト関連作業の量を予測すること（[lesson23](/lessons/lesson23/)） |
-| 比率に基づく見積り | 過去のプロジェクトから収集した標準比率を新規プロジェクトに適用する、メトリクスベースの見積り技法（[lesson23](/lessons/lesson23/)） |
-| 外挿（extrapolation） | 現在のプロジェクトの早い時期に収集したデータから、残りの作業の工数を概算するメトリクスベースの見積り技法（[lesson23](/lessons/lesson23/)） |
-| ワイドバンドデルファイ | 専門家が単独の見積りと議論を繰り返し、コンセンサスを得る経験ベースの見積り技法（[lesson23](/lessons/lesson23/)） |
-| プランニングポーカー | ワイドバンドデルファイのバリエーション。アジャイルソフトウェア開発で、労力のサイズを表す数字のカードを使って見積もる（[lesson23](/lessons/lesson23/)） |
-| 三点見積り | 楽観値・最可能値・悲観値の3つの推定値から加重算術平均で最終見積りを求める、エキスパートベースの見積り技法（[lesson23](/lessons/lesson23/)） |
+| 開始基準（entry criteria） | 活動を始めるための事前条件。満たさずに始めると、活動が難しくなり、時間・コスト・リスクが増えるおそれがある（[lesson23](/lessons/lesson23/)） |
+| 終了基準（exit criteria） | 活動を完了と宣言するために達成すべきこと（[lesson23](/lessons/lesson23/)） |
+| 完了（done）の定義 | アジャイルソフトウェア開発での終了基準の呼び方。リリースできるアイテムかどうかをチームが客観的に判断するために使う（[lesson23](/lessons/lesson23/)） |
+| 準備完了（Ready）の定義 | アジャイルソフトウェア開発で、ユーザーストーリーの開発やテストに取りかかるための開始基準の呼び方（[lesson23](/lessons/lesson23/)） |
+| テスト工数の見積り | テストに必要な作業量を予測すること。仮定に基づくため、誤差が出る可能性がある（[lesson23](/lessons/lesson23/)） |
+| 比率に基づく見積り | 過去のプロジェクトから集めた標準的な比率を、新しいプロジェクトに当てはめるメトリクスベースの見積り技法（[lesson23](/lessons/lesson23/)） |
+| 外挿（extrapolation） | 現在のプロジェクトの早い時期に集めたデータから、残りの作業の工数を見積もるメトリクスベースの見積り技法（[lesson23](/lessons/lesson23/)） |
+| ワイドバンドデルファイ | 専門家が単独の見積りと議論を繰り返し、合意に近づけるエキスパートベースの見積り技法（[lesson23](/lessons/lesson23/)） |
+| プランニングポーカー | ワイドバンドデルファイのバリエーション。作業量の大きさを表す数字のカードを使う。アジャイルソフトウェア開発でよく使われる（[lesson23](/lessons/lesson23/)） |
+| 三点見積り | 楽観値・最可能値・悲観値の3つを専門家が挙げ、その加重平均を最終見積りとするエキスパートベースの見積り技法（[lesson23](/lessons/lesson23/)） |
 
 ### 優先順位付けとテストピラミッド
 
 | 用語 | 説明 |
 |------|------|
 | テストケースの優先順位付け | テスト実行スケジュールの中で、どのテストケースを先に実行するかを決めること（[lesson24](/lessons/lesson24/)） |
-| リスクに基づく優先順位付け | リスク分析の結果に基づき、最も重要なリスクをカバーするテストケースを最初に実行する戦略（[lesson24](/lessons/lesson24/)） |
-| カバレッジベースの優先順位付け | 最も高いカバレッジを達成するテストケースを最初に実行する戦略（[lesson24](/lessons/lesson24/)） |
-| 追加カバレッジの優先順位付け | カバレッジベースの別の方法。2番目以降は最も高い追加カバレッジを達成するテストケースを順に実行する（[lesson24](/lessons/lesson24/)） |
-| 要件に基づく優先順位付け | テストケースから遡れる要件の優先度に基づき、最も重要な要件に関連するテストケースを最初に実行する戦略。要件の優先度はステークホルダーが定義する（[lesson24](/lessons/lesson24/)） |
+| リスクに基づく優先順位付け | リスク分析の結果をもとに、最も重要なリスクをカバーするテストケースから実行する戦略（[lesson24](/lessons/lesson24/)） |
+| カバレッジベースの優先順位付け | カバレッジの高いテストケースから順に実行する戦略（[lesson24](/lessons/lesson24/)） |
+| 追加カバレッジの優先順位付け | カバレッジベースの優先順位付けのバリエーション。2番目からは、まだカバーしていない部分を最も多くカバーするテストケースを選んでいく（[lesson24](/lessons/lesson24/)） |
+| 要件に基づく優先順位付け | テストケースに対応する要件の優先度をもとに、最も重要な要件に関連するものから実行する戦略。要件の優先度はステークホルダーが決める（[lesson24](/lessons/lesson24/)） |
 | テストピラミッド（test pyramid） | テストの粒度が異なることを示すモデル。下層ほど粒度が細かく数が多く速い。テスト自動化と工数配分の検討を支援する（[lesson24](/lessons/lesson24/)） |
 | テストの四象限（testing quadrants） | Brian Marick が定義したモデル。ビジネス指向かテクノロジー指向か、チームを支援するかプロダクトを批評するかの組み合わせでテストを4つに分類する（[lesson24](/lessons/lesson24/)） |
 
@@ -322,38 +334,41 @@ JSTQB Foundation Level で押さえておきたい重要用語を、全 30 レ�
 
 | 用語 | 説明 |
 |------|------|
-| リスク（risk） | 顕在化すると悪影響が生じる、潜在的な事象・ハザード・脅威・状況（[lesson25](/lessons/lesson25/)） |
-| リスクの可能性（likelihood） | リスクが顕在化する確率。0より大きく1より小さい（[lesson25](/lessons/lesson25/)） |
-| リスクの影響（impact） | リスクが顕在化したときにもたらされる結果（損害）（[lesson25](/lessons/lesson25/)） |
-| リスクレベル（risk level） | リスクの尺度。リスクの可能性とリスクの影響の2つの要素で表す（[lesson25](/lessons/lesson25/)） |
+| リスク（risk） | 起きると悪影響が生じるおそれのある事象・ハザード・脅威・状況。まだ起きていないもの（[lesson25](/lessons/lesson25/)） |
+| リスクマネジメント（risk management） | 組織が目的を達成する可能性や、プロダクトの品質を高めるために、リスクに向き合う活動。リスク分析とリスクコントロールからなる（[lesson25](/lessons/lesson25/)） |
+| リスクの可能性（risk likelihood） | リスクが実際に起きる確率。0より大きく1より小さい（[lesson25](/lessons/lesson25/)） |
+| リスクの影響（risk impact） | リスクが実際に起きたときに生じる損害（[lesson25](/lessons/lesson25/)） |
+| リスクレベル（risk level） | リスクの大きさを表す尺度。リスクの可能性とリスクの影響から決める（[lesson25](/lessons/lesson25/)） |
 | リスクマトリクス | リスクの可能性とリスクの影響を2軸にとり、リスクレベルを定性的に決定する表（[lesson25](/lessons/lesson25/)） |
-| プロジェクトリスク（project risk） | プロジェクトのマネジメントや統制に関連するリスク。組織・人・技術・サプライヤーの問題など（[lesson25](/lessons/lesson25/)） |
-| プロダクトリスク（product risk） | プロダクトの品質特性に関連するリスク。機能の誤り、性能不足、セキュリティの脆弱性など（[lesson25](/lessons/lesson25/)） |
-| リスク分析（risk analysis） | リスク識別とリスクアセスメントで構成する活動（[lesson25](/lessons/lesson25/)） |
-| リスク識別（risk identification） | リスクの包括的なリストを作成する活動（[lesson25](/lessons/lesson25/)） |
-| リスクアセスメント（risk assessment） | 識別したリスクを分類し、リスクの可能性・影響・レベルを決定し、優先順位を付け、対処法を提案する活動（[lesson25](/lessons/lesson25/)） |
-| リスクコントロール（risk control） | リスク軽減とリスクモニタリングで構成する活動（[lesson25](/lessons/lesson25/)） |
-| リスク軽減（risk mitigation） | 提案された措置を実施してリスクレベルを低減させる活動（[lesson25](/lessons/lesson25/)） |
-| リスクモニタリング（risk monitoring） | 軽減措置の効果の確認、アセスメント改善のための情報の入手、新たなリスクの識別を行う活動（[lesson25](/lessons/lesson25/)） |
-| リスクベースドテスト（risk-based testing） | リスク分析とリスクコントロールに基づいて、テスト活動を選択し、優先順位を付け、マネジメントするテストアプローチ（[lesson25](/lessons/lesson25/)） |
+| プロジェクトリスク（project risk） | プロジェクトのマネジメントやコントロールに関わるリスク。組織・人・技術・サプライヤーの問題など（[lesson25](/lessons/lesson25/)） |
+| プロダクトリスク（product risk） | プロダクトの品質特性に関わるリスク。機能の誤り、性能の不足、セキュリティの脆弱性など（[lesson25](/lessons/lesson25/)） |
+| リスク分析（risk analysis） | リスクを識別し、その大きさを見極める活動。リスク識別とリスクアセスメントからなる（[lesson25](/lessons/lesson25/)） |
+| リスク識別（risk identification） | 起こりうるリスクを広く洗い出し、一覧にする活動（[lesson25](/lessons/lesson25/)） |
+| リスクアセスメント（risk assessment） | 識別したリスクを分類し、可能性・影響・レベルを見積もって優先順位を付け、対処法を提案する活動（[lesson25](/lessons/lesson25/)） |
+| リスクコントロール（risk control） | 識別とアセスメントを終えたリスクに対処する活動。リスク軽減とリスクモニタリングからなる（[lesson25](/lessons/lesson25/)） |
+| リスク軽減（risk mitigation） | リスクアセスメントで提案した対策を実施し、リスクレベルを下げる活動（[lesson25](/lessons/lesson25/)） |
+| リスクモニタリング（risk monitoring） | 対策が効いているかを確認し、アセスメントの改善に使う情報を集め、新たに現れたリスクを識別する活動（[lesson25](/lessons/lesson25/)） |
+| リスクベースドテスト（risk-based testing） | リスク分析とリスクコントロールの結果をもとに、テスト活動の選択・優先順位付け・マネジメントを行うテストアプローチ（[lesson25](/lessons/lesson25/)） |
 
 ### テストのモニタリングとコントロール
 
 | 用語 | 説明 |
 |------|------|
-| テストメトリクス（test metrics） | 進捗状況・テスト対象の品質・テスト活動の有効性を示すために収集する測定値（[lesson26](/lessons/lesson26/)） |
-| テスト進捗レポート（test progress report） | テストのモニタリングとコントロールの間に定期的に作成し、テストの継続的なコントロールを支援するレポート（[lesson26](/lessons/lesson26/)） |
-| テスト完了レポート（test completion report） | テスト完了時に作成し、テストの特定の段階を要約して、その後のテストのための情報を提供するレポート（[lesson26](/lessons/lesson26/)） |
-| 欠陥密度（defect density） | 欠陥メトリクスの例。成果物の規模あたりの欠陥数を示す（[lesson26](/lessons/lesson26/)） |
-| 残存リスクレベル（residual risk level） | リスクメトリクスの例。テスト後になお残っているリスクのレベル（[lesson26](/lessons/lesson26/)） |
+| テストメトリクス（test metrics） | 計画に対する進捗、テスト対象の現在の品質、テスト活動の有効性を示すために集める測定値（[lesson26](/lessons/lesson26/)） |
+| テスト進捗レポート（test progress report） | テストの途中で定期的に作り、進み具合を伝えてテストコントロールに役立てるレポート（[lesson26](/lessons/lesson26/)） |
+| テスト完了レポート（test completion report） | プロジェクト・テストレベル・テストタイプなどの完了時に、テストの結果をまとめるレポート。その後のテストにも役立てる（[lesson26](/lessons/lesson26/)） |
+| 欠陥密度（defect density） | 作業成果物の一定の単位（コード 1,000 行など）あたりの欠陥の数（[lesson26](/lessons/lesson26/)） |
+| 欠陥検出率（defect detection percentage、DDP） | あるテストレベルで見つけた欠陥の数を、そのテストレベルとそれ以降で見つけた欠陥の総数で割った値（[lesson26](/lessons/lesson26/)） |
+| 残留リスクレベル（residual risk level） | これまでのテストや対策のあとも、テスト対象に残っているリスクのレベル（[lesson26](/lessons/lesson26/)） |
 
 ### 構成管理
 
 | 用語 | 説明 |
 |------|------|
-| 構成管理（configuration management、CM） | テスト計画書、テストケース、テスト結果記録などの作業成果物を、構成アイテムとして識別、コントロール、トラッキングするための規律（[lesson27](/lessons/lesson27/)） |
+| 構成管理（configuration management、CM） | テスト計画書・テストケース・テスト結果記録などの作業成果物を構成アイテムとして識別し、変更をコントロールして追跡できるようにする規律（[lesson27](/lessons/lesson27/)） |
 | 構成アイテム（configuration item） | 構成管理の対象として扱う作業成果物や構成要素。テストケース、テストスクリプト、テスト環境など（[lesson27](/lessons/lesson27/)） |
-| ベースライン（baseline） | テスト用に承認された構成アイテム。正式な変更コントロールプロセスを通じてのみ変更できる（[lesson27](/lessons/lesson27/)） |
+| テストアイテム（test item） | テスト対象の個々の部分。ほかの構成アイテムと同じく、一意に識別できるようにする（[lesson27](/lessons/lesson27/)、[lesson26](/lessons/lesson26/)） |
+| ベースライン（baseline） | 承認された構成アイテム。変更するには、正式な変更コントロールプロセスを通す必要がある（[lesson27](/lessons/lesson27/)） |
 | バージョンコントロール（version control） | 構成アイテムのバージョンを管理し、変更を追跡すること（[lesson27](/lessons/lesson27/)） |
 
 ### 欠陥マネジメント
@@ -363,8 +378,8 @@ JSTQB Foundation Level で押さえておきたい重要用語を、全 30 レ�
 | 欠陥マネジメント（defect management） | 報告された不正を記録・解析・分類し、対応を決定してクローズまで追跡する活動（[lesson28](/lessons/lesson28/)） |
 | 欠陥レポート（defect report） | 報告された不正（欠陥）の情報をまとめ、解決までの追跡に使うドキュメント。ISO/IEC/IEEE 29119-3 ではインシデントレポートと呼ぶ（[lesson28](/lessons/lesson28/)） |
 | 偽陽性（false positive） | 実際には欠陥が存在しないのに、欠陥として報告されたもの（[lesson28](/lessons/lesson28/)） |
-| 重要度（severity） | ステークホルダーの利益や要件に対する欠陥の影響の度合い（[lesson28](/lessons/lesson28/)） |
-| 優先度（priority） | 欠陥を修正する緊急度（[lesson28](/lessons/lesson28/)） |
+| 重要度（severity） | 欠陥が、ステークホルダーの利益や要件にどれだけ影響するかの度合い（[lesson28](/lessons/lesson28/)） |
+| 優先度（priority） | 欠陥をどれだけ早く修正すべきかの度合い。重要度とは別に判断する（[lesson28](/lessons/lesson28/)） |
 | 欠陥のライフサイクル | 欠陥レポートが報告からクローズまでにたどる状態の遷移（[lesson28](/lessons/lesson28/)） |
 
 ## 第6章 テストツール
@@ -374,6 +389,6 @@ JSTQB Foundation Level で押さえておきたい重要用語を、全 30 レ�
 | 用語 | 説明 |
 |------|------|
 | テストツール（test tool） | テスト活動を支援、促進するツール。テスト専用ツールに限らず、テストのコンテキストで使う汎用ツールも含む（[lesson29](/lessons/lesson29/)） |
-| コンテナ化ツール（containerization tool） | 拡張性と展開の標準化を支援するツールの例。仮想マシンと並んで挙げられる（[lesson29](/lessons/lesson29/)） |
+| コンテナ化ツール（containerization tool） | アプリケーションを、動作に必要なものと一緒にまとめて動かすツール。シラバスは、拡張性と展開の標準化を支援するツールの例に挙げている（[lesson29](/lessons/lesson29/)） |
 | テスト自動化（test automation） | ツールを使用してテスト活動を実行または支援すること。利点とリスクの両方を分析したうえで導入する（[lesson30](/lessons/lesson30/)） |
-| テストスクリプト | 自動テストの実行手順を記述したもの。テスト対象の変更に合わせた保守が必要になる（[lesson30](/lessons/lesson30/)） |
+| テストスクリプト（test script） | テストを実行する手順を順に書いたもの。手動テスト用と自動テスト用があり、自動テスト用はテスト対象の変更に合わせた保守が必要（[lesson30](/lessons/lesson30/)、[lesson04](/lessons/lesson04/)） |

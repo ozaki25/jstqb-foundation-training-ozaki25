@@ -154,6 +154,18 @@ export default withPwa(
             },
           ],
         },
+        sidebarMenuLabel: "メニュー",
+        returnToTopLabel: "先頭に戻る",
+        darkModeSwitchLabel: "表示モード",
+        lightModeSwitchTitle: "ライトモードに切り替える",
+        darkModeSwitchTitle: "ダークモードに切り替える",
+        skipToContentLabel: "本文へ移動",
+        notFound: {
+          title: "ページが見つかりません",
+          quote: "URL が変わったか、ページがなくなった可能性があります。",
+          linkLabel: "トップページへ移動",
+          linkText: "トップページへ戻る",
+        },
         outline: {
           label: "目次",
         },

@@ -1107,6 +1107,17 @@ onMounted(() => {
   color: #fca5a5;
 }
 
+/* スマホでは「解説を読む」を問題文の下に回し、問題文の幅を確保する */
+@media (max-width: 640px) {
+  .finish-row-summary {
+    flex-wrap: wrap;
+  }
+
+  .finish-row-summary .finish-row-body {
+    flex-basis: calc(100% - 5rem);
+  }
+}
+
 .finish-row-q :deep(code),
 .finish-row-answer :deep(code) {
   font-family: var(--vp-font-family-mono, monospace);
